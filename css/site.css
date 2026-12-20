@@ -902,6 +902,8 @@ h2 {
   color: var(--pink);
   padding: 16px 16px 12px;
   letter-spacing: 0.04em;
+  line-height: 1.15;
+  max-width: 18ch;
 }
 
 .moon-side .hint {
