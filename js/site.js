@@ -1,5 +1,6 @@
 import { apply, setLang, t, locale, ROOT, maybeDetectLang } from "./i18n.js?v=i18n12";
 import { refText } from "./ref-text.js";
+import { trackSection } from "./analytics.js";
 
 const MOON_MOD = "./moon-globe.js";
 const DEMO_MOD = "./sys-demo.js?v=demo15";
@@ -104,6 +105,7 @@ function openTab(id, opts = {}) {
   if (opts.focusTab) {
     tabs.find((tab) => tab.dataset.tab === id)?.focus();
   }
+  trackSection(id);
   afterPaint(() => {
     if (gen !== tabGen) return;
     if (id === "moon" && moon) moon.resize();
@@ -267,6 +269,7 @@ joinForm?.addEventListener("submit", async (e) => {
     const data = await res.json().catch(() => ({}));
     if (!res.ok || data.success === "false") throw new Error("send");
     setJoinStatus("ok", t("form.ok"));
+    window.dispatchEvent(new CustomEvent("pehuer-lead", { detail: joinKey }));
     joinForm.reset();
     joinSubject.value = t(joinKey);
   } catch (_) {
