@@ -13,6 +13,48 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pehuer.com/"/>
   </url>
   <url>
+    <loc>https://www.pehuer.com/posicionamiento-lunar/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.pehuer.com/posicionamiento-lunar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pehuer.com/en/lunar-positioning/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pehuer.com/posicionamiento-lunar/"/>
+  </url>
+  <url>
+    <loc>https://www.pehuer.com/en/lunar-positioning/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.pehuer.com/posicionamiento-lunar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pehuer.com/en/lunar-positioning/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pehuer.com/posicionamiento-lunar/"/>
+  </url>
+  <url>
+    <loc>https://www.pehuer.com/simulador-lunar/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.pehuer.com/simulador-lunar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pehuer.com/en/lunar-simulator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pehuer.com/simulador-lunar/"/>
+  </url>
+  <url>
+    <loc>https://www.pehuer.com/en/lunar-simulator/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.pehuer.com/simulador-lunar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pehuer.com/en/lunar-simulator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pehuer.com/simulador-lunar/"/>
+  </url>
+  <url>
+    <loc>https://www.pehuer.com/servicios-espaciales/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.pehuer.com/servicios-espaciales/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pehuer.com/en/space-services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pehuer.com/servicios-espaciales/"/>
+  </url>
+  <url>
+    <loc>https://www.pehuer.com/en/space-services/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.pehuer.com/servicios-espaciales/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pehuer.com/en/space-services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pehuer.com/servicios-espaciales/"/>
+  </url>
+  <url>
     <loc>https://www.pehuer.com/privacidad/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.pehuer.com/privacidad/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pehuer.com/en/privacy/"/>
