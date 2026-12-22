@@ -1,4 +1,4 @@
-import { apply, setLang, t, locale, ROOT, maybeDetectLang } from "./i18n.js?v=i18n12";
+import { apply, setLang, t, locale, ROOT, maybeDetectLang } from "./i18n.js?v=i18n13";
 import { refText } from "./ref-text.js";
 import { trackSection } from "./analytics.js";
 
