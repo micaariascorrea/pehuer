@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=Explorar%20para%20ser%20libresExplore%20to%20be%20free&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/site.css?v=demo30" />
+  <link rel="stylesheet" href="../css/site.css?v=demo32" />
   <script type="importmap">
   {
     "imports": {
@@ -78,32 +78,40 @@
           <img class="brand-lockup" src="../assets/logo-lockup-pink.png" alt="PEHUER" />
           <img class="brand-mark" src="../assets/mark.png?v=5" alt="PEHUER" />
         </div>
-        <nav class="tabs" role="tablist" aria-label="Secciones" data-i18n-aria="nav.sections">
-          <button class="tab is-active" data-tab="home" type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true">
+        <div class="tabs">
+          <div class="tabs-tablist" role="tablist" aria-label="Secciones" data-i18n-aria="nav.sections">
+            <button class="tab is-active" data-tab="home" type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true">
+              <span class="tab-ear left"></span>
+              <img class="tab-icon" src="../assets/mark.png?v=5" alt="" />
+              <span class="tab-label" data-i18n="nav.home">Home</span>
+              <span class="tab-ear right"></span>
+            </button>
+            <button class="tab" data-tab="servicios" type="button" role="tab" id="tab-servicios" aria-controls="panel-servicios" aria-selected="false">
+              <span class="tab-ear left"></span>
+              <img class="tab-icon" src="../assets/mark.png?v=5" alt="" />
+              <span class="tab-label" data-i18n="nav.servicios">Services</span>
+              <span class="tab-ear right"></span>
+            </button>
+            <button class="tab" data-tab="moon" type="button" role="tab" id="tab-moon" aria-controls="panel-moon" aria-selected="false">
+              <span class="tab-ear left"></span>
+              <img class="tab-icon" src="../assets/mark.png?v=5" alt="" />
+              <span class="tab-label" data-i18n="nav.moon">Moon</span>
+              <span class="tab-ear right"></span>
+            </button>
+            <button class="tab" data-tab="sumate" type="button" role="tab" id="tab-sumate" aria-controls="panel-unite" aria-selected="false">
+              <span class="tab-ear left"></span>
+              <img class="tab-icon" src="../assets/mark.png?v=5" alt="" />
+              <span class="tab-label" data-i18n="nav.unite">Join</span>
+              <span class="tab-ear right"></span>
+            </button>
+          </div>
+          <a class="tab" href="manifesto/">
             <span class="tab-ear left"></span>
             <img class="tab-icon" src="../assets/mark.png?v=5" alt="" />
-            <span class="tab-label" data-i18n="nav.home">Home</span>
+            <span class="tab-label" data-i18n="nav.manifesto">Manifesto</span>
             <span class="tab-ear right"></span>
-          </button>
-          <button class="tab" data-tab="servicios" type="button" role="tab" id="tab-servicios" aria-controls="panel-servicios" aria-selected="false">
-            <span class="tab-ear left"></span>
-            <img class="tab-icon" src="../assets/mark.png?v=5" alt="" />
-            <span class="tab-label" data-i18n="nav.servicios">Services</span>
-            <span class="tab-ear right"></span>
-          </button>
-          <button class="tab" data-tab="moon" type="button" role="tab" id="tab-moon" aria-controls="panel-moon" aria-selected="false">
-            <span class="tab-ear left"></span>
-            <img class="tab-icon" src="../assets/mark.png?v=5" alt="" />
-            <span class="tab-label" data-i18n="nav.moon">Moon</span>
-            <span class="tab-ear right"></span>
-          </button>
-          <button class="tab" data-tab="sumate" type="button" role="tab" id="tab-sumate" aria-controls="panel-unite" aria-selected="false">
-            <span class="tab-ear left"></span>
-            <img class="tab-icon" src="../assets/mark.png?v=5" alt="" />
-            <span class="tab-label" data-i18n="nav.unite">Join</span>
-            <span class="tab-ear right"></span>
-          </button>
-        </nav>
+          </a>
+        </div>
         <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="nav.lang">
           <button type="button" class="lang-btn is-on" data-set-lang="es" aria-pressed="true">ES</button>
           <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
@@ -438,6 +446,6 @@
       </form>
     </div>
   </div>
-  <script type="module" src="../js/site.js?v=h1v1"></script>
+  <script type="module" src="../js/site.js?v=h1v2"></script>
 </body>
 </html>

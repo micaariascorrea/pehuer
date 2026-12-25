@@ -11,6 +11,7 @@ export const STRINGS = {
     "nav.servicios": "Servicios",
     "nav.moon": "Luna",
     "nav.unite": "Sumate",
+    "nav.manifesto": "Manifiesto",
     "nav.contacto": "Contacto",
     "home.intro1":
       "Software para el posicionamiento en la superficie lunar, sobre la infraestructura de navegación y comunicaciones en despliegue.",
@@ -151,6 +152,7 @@ export const STRINGS = {
     "nav.servicios": "Services",
     "nav.moon": "Moon",
     "nav.unite": "Join",
+    "nav.manifesto": "Manifesto",
     "nav.contacto": "Contact",
     "home.intro1":
       "Software for positioning on the lunar surface, on the navigation and communications infrastructure now being deployed.",

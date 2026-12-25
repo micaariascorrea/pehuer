@@ -1,4 +1,4 @@
-import { apply, setLang, t, locale, ROOT, maybeDetectLang } from "./i18n.js?v=i18n13";
+import { apply, setLang, t, locale, ROOT, maybeDetectLang } from "./i18n.js?v=i18n14";
 import { refText } from "./ref-text.js";
 import { trackSection } from "./analytics.js";
 
@@ -27,7 +27,7 @@ const TAB_ALIAS = {
   contact: "sumate",
 };
 
-const tabs = [...document.querySelectorAll(".tab")];
+const tabs = [...document.querySelectorAll('[role="tab"]')];
 const panels = [...document.querySelectorAll("[data-panel]")];
 const search = document.getElementById("ref-search");
 const listEl = document.getElementById("ref-list");

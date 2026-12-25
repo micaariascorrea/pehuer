@@ -125,6 +125,11 @@ img { max-width: 100%; display: block; background: transparent; }
   overflow: visible;
 }
 
+/* Keeps ARIA tablist wrappers out of the flex layout so .tab siblings share one row. */
+.tabs-tablist {
+  display: contents;
+}
+
 .tab {
   position: relative;
   z-index: 1;
@@ -146,6 +151,21 @@ img { max-width: 100%; display: block; background: transparent; }
   font-family: var(--font-body);
   font-size: 13px;
   cursor: pointer;
+}
+
+a.tab {
+  text-decoration: none;
+  color: var(--cream-mute);
+}
+
+a.tab:hover {
+  text-decoration: none;
+  color: var(--cream);
+}
+
+a.tab.is-active,
+a.tab.is-active:hover {
+  color: var(--cream);
 }
 
 .tab:first-child {
@@ -1637,7 +1657,7 @@ body:has(.seo-shell) {
 }
 
 .seo-shell .chrome-top {
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 
 .seo-lang {
@@ -1743,27 +1763,6 @@ body:has(.seo-shell) {
 .manifesto-prose h1 {
   margin-bottom: 20px;
   line-height: 1.2;
-}
-
-.manifesto-prose .manifesto-deck {
-  max-width: none;
-  margin: 0 0 12px;
-  font-size: 16.5px;
-  line-height: 1.7;
-  color: var(--cream-dim);
-}
-
-.manifesto-prose .lede.manifesto-deck {
-  margin-bottom: 10px;
-  color: var(--cream);
-}
-
-.manifesto-prose .manifesto-jump {
-  margin: 4px 0 36px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--stroke);
-  font-size: 14px;
-  line-height: 1.5;
 }
 
 .manifesto-prose h2 {
@@ -1907,7 +1906,7 @@ body:has(.seo-shell) {
   .moon-stage { min-height: 220px; }
   .tab {
     min-width: 0;
-    flex: 1 1 0;
+    flex: 1 1 auto;
     max-width: none;
     padding: 0 10px;
     margin: 0;
@@ -2031,7 +2030,7 @@ body:has(.seo-shell) {
     padding: 8px 8px 0;
     gap: 6px 8px;
   }
-  .seo-shell .chrome-top {
+  .seo-shell .chrome-top:not(:has(.tabs)) {
     grid-template-areas: "brand lang";
     padding-bottom: 8px;
   }
@@ -2058,7 +2057,7 @@ body:has(.seo-shell) {
   .tab {
     padding: 0 4px;
     margin: 0;
-    font-size: 12px;
+    font-size: 11px;
   }
   .tab:first-child { margin-left: 0; }
   .tab-label {
