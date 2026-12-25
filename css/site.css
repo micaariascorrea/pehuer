@@ -168,7 +168,8 @@ a.tab.is-active:hover {
   color: var(--cream);
 }
 
-.tab:first-child {
+.tabs > .tab:first-child,
+.tabs > .tabs-tablist:first-child > .tab:first-child {
   margin-left: 0;
 }
 
@@ -1888,7 +1889,8 @@ body:has(.seo-shell) {
     font-size: 12px;
     justify-content: center;
   }
-  .tab:first-child { margin-left: 0; }
+  .tabs > .tab:first-child,
+  .tabs > .tabs-tablist:first-child > .tab:first-child { margin-left: 0; }
   .tabs { gap: 3px; }
   .tab-icon { display: none; }
   .brand-lockup { display: none; }
@@ -2032,7 +2034,8 @@ body:has(.seo-shell) {
     margin: 0;
     font-size: 11px;
   }
-  .tab:first-child { margin-left: 0; }
+  .tabs > .tab:first-child,
+  .tabs > .tabs-tablist:first-child > .tab:first-child { margin-left: 0; }
   .tab-label {
     overflow: hidden;
     text-overflow: ellipsis;
