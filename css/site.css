@@ -472,6 +472,21 @@ h2 {
   font-size: 14.5px;
 }
 
+.home-card-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 12px;
+  color: var(--cream-mute);
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  transition: color 0.15s ease;
+}
+
+.home-card-link:hover {
+  color: var(--pink);
+}
+
 .roadmap {
   margin-top: 64px;
 }
@@ -530,6 +545,10 @@ h2 {
   margin: 0;
   color: var(--cream-mute);
   font-size: 13.5px;
+}
+
+.step .home-card-link {
+  margin-top: 10px;
 }
 
 .sys-hero {
@@ -1780,43 +1799,8 @@ body:has(.seo-shell) {
   font-style: italic;
 }
 
-.manifesto-related {
-  margin-top: 40px;
-  padding-top: 8px;
-}
-
-.manifesto-related a {
-  color: var(--cream-mute);
-  font-size: 13px;
-  letter-spacing: 0.04em;
-}
-
-.manifesto-related a:hover {
-  color: var(--pink);
-}
-
-.footer-legal,
-.footer-pages {
+.footer-legal {
   flex-wrap: wrap;
-}
-
-.footer-pages {
-  display: flex;
-  align-items: center;
-  gap: 4px 14px;
-}
-
-.footer-pages a {
-  color: var(--cream-mute);
-  letter-spacing: 0.04em;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  padding: 10px 8px;
-}
-
-.footer-pages a:hover {
-  color: var(--pink);
 }
 
 .ar-flag {
@@ -1994,7 +1978,6 @@ body:has(.seo-shell) {
     gap: 0;
   }
   .footer-legal a,
-  .footer-pages a,
   .footer-mail {
     padding: 8px 12px 8px 0;
   }
