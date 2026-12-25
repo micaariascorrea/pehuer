@@ -122,18 +122,25 @@ tabs.forEach((btn) => {
   btn.addEventListener("pointerenter", () => warmTab(btn.dataset.tab), { once: true });
 });
 
+const tabStops = [...document.querySelectorAll(".tabs .tab")];
+
 document.querySelector(".tabs")?.addEventListener("keydown", (e) => {
-  const i = tabs.indexOf(document.activeElement);
+  const i = tabStops.indexOf(document.activeElement);
   if (i < 0) return;
   let next = -1;
-  if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % tabs.length;
-  else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + tabs.length) % tabs.length;
+  if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % tabStops.length;
+  else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + tabStops.length) % tabStops.length;
   else if (e.key === "Home") next = 0;
-  else if (e.key === "End") next = tabs.length - 1;
+  else if (e.key === "End") next = tabStops.length - 1;
   else return;
   e.preventDefault();
-  openTab(tabs[next].dataset.tab, { focusTab: true });
-  warmTab(tabs[next].dataset.tab);
+  const el = tabStops[next];
+  if (el.getAttribute("role") === "tab") {
+    openTab(el.dataset.tab, { focusTab: true });
+    warmTab(el.dataset.tab);
+  } else {
+    el.focus();
+  }
 });
 
 window.addEventListener("hashchange", () => {
