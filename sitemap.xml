@@ -55,6 +55,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pehuer.com/servicios-espaciales/"/>
   </url>
   <url>
+    <loc>https://www.pehuer.com/manifiesto/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.pehuer.com/manifiesto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pehuer.com/en/manifesto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pehuer.com/manifiesto/"/>
+  </url>
+  <url>
+    <loc>https://www.pehuer.com/en/manifesto/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.pehuer.com/manifiesto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pehuer.com/en/manifesto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pehuer.com/manifiesto/"/>
+  </url>
+  <url>
     <loc>https://www.pehuer.com/privacidad/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.pehuer.com/privacidad/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pehuer.com/en/privacy/"/>
