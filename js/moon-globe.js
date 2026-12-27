@@ -198,7 +198,7 @@ export function createMoonGlobe(canvas, opts = {}) {
     } else if (ref.altitud_km != null) {
       alt = t("moon.orbit.altitude", { v: ref.altitud_km });
     }
-    return [inc, alt, ref.periodo].filter(Boolean).join(" · ");
+    return [inc, alt, refText(ref, "periodo")].filter(Boolean).join(" · ");
   }
 
   function setText(sel, text, hideIfEmpty) {
@@ -306,7 +306,7 @@ export function createMoonGlobe(canvas, opts = {}) {
     let misiones = "";
     if (ref.kind === "orbita") {
       misiones = ref.misiones
-        ? t("moon.tip.missions", { v: ref.misiones })
+        ? t("moon.tip.missions", { v: refText(ref, "misiones") })
         : t("moon.tip.orbitClass");
     }
     setText(".moon-tip-misiones", misiones, true);

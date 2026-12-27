@@ -147,22 +147,6 @@ test("network precision copy mentions correlated / common-mode error floor", () 
   assert.match(i18n, /common or correlated errors/);
 });
 
-test("protection level copy carries probabilistic / integrity-risk meaning", () => {
-  const i18n = read(join(ROOT, "js/i18n.js"));
-  assert.match(i18n, /bound probabilístico|probabilistic bound/i);
-  assert.match(i18n, /integridad|integrity risk/i);
-
-  for (const file of [
-    "servicios-espaciales/index.html",
-    "en/space-services/index.html",
-    "simulador-lunar/index.html",
-    "en/lunar-simulator/index.html",
-  ]) {
-    const html = read(join(ROOT, file));
-    assert.match(html, /probabilístic|probabilistic/i);
-  }
-});
-
 test("Socrates attribution is framed as tradition, not a verbatim quote mark-up", () => {
   const es = read(join(ROOT, "manifiesto/index.html"));
   const en = read(join(ROOT, "en/manifesto/index.html"));

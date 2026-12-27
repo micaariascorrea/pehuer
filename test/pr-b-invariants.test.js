@@ -45,6 +45,18 @@ test("_honey honeypot on every FormSubmit form", () => {
   }
 });
 
+test("site.js checks _honey before fetch", () => {
+  const src = read(join(ROOT, "js/site.js"));
+  const honeyIdx = src.search(/joinForm\.elements\._honey\?\.value/);
+  const disableIdx = src.search(/if\s*\(\s*joinSubmit\s*\)\s*joinSubmit\.disabled\s*=\s*true/);
+  const fetchIdx = src.search(/fetch\(\s*JOIN_ENDPOINT/);
+  assert.ok(honeyIdx >= 0, "site.js must read joinForm.elements._honey");
+  assert.ok(disableIdx >= 0, "site.js must disable submit before send");
+  assert.ok(fetchIdx >= 0, "site.js must call fetch(JOIN_ENDPOINT)");
+  assert.ok(honeyIdx < disableIdx, "_honey must be checked before joinSubmit.disabled = true");
+  assert.ok(honeyIdx < fetchIdx, "_honey must be checked before fetch");
+});
+
 test("CSP meta present on HTML pages", () => {
   const pages = walkHtml();
   assert.ok(pages.length >= 10, "expected site HTML pages");

@@ -2145,6 +2145,7 @@ body:has(.legal-shell) {
   font-weight: 500;
   line-height: 1;
   padding: 10px 14px;
+  min-height: 44px;
   cursor: pointer;
 }
 
