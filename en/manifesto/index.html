@@ -3,13 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co; worker-src 'self' blob:" />
-  <!-- Google tag (gtag.js) -->
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE0NV5XT8F"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
     gtag('js', new Date());
-
     gtag('config', 'G-HE0NV5XT8F');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -191,7 +197,7 @@
       <p>Distance was our limit in the past and our noise in the present. In the future, it can become again what it was in the beginning: a calling.</p>
       <p>Pascal also confessed that the eternal silence of infinite spaces terrified him. In that same silence, we hear an invitation. Exploring is what human beings do when nothing forces them to do anything. It is the oldest form of freedom and the hardest one to automate. The day work stops being an obligation, exploration will be the best answer to airplane mode: no machine will ever want, on our behalf, to know what lies beyond. Because the desire to know cannot be delegated.</p>
       <p>And every serious exploration begins with the same language. Long before a social network translated our posts, the universe already spoke a language understood the same way in Punta Alta, in Osaka and at the Moon's south pole: mathematics. Orbits obey equations. Light travels at a speed we can measure. A position is not a point: it is an estimate with its margin of error. More than two thousand years ago, Eratosthenes calculated the size of the Earth without leaving Egypt, with a shadow and some geometry. That an immense universe can be understood through equations written by a species living on a small planet is, perhaps, the most astonishing fact of all. Mathematics is the only way to explore what we cannot yet touch.</p>
-      <p>We come from quantitative finance, and that is not a detour: it is our edge. Markets and space have more in common than it seems. In both, no one knows the future for certain; it is modeled. A price is a probability. A risk is a distribution. A decision is a measured bet against uncertainty. The same tools used to value what has not happened yet (stochastic processes, Bayesian estimation, simulation) are the tools for knowing where something is when no one can see it directly. Where others see noise, we see variance. And variance can be measured. Accepting uncertainty is not resignation: it is the most honest way of knowing. Socrates said it before any model did: wisdom begins with knowing how much we do not know.</p>
+      <p>We come from quantitative finance, and that is not a detour: it is our edge. Markets and space have more in common than it seems. In both, no one knows the future for certain; it is modeled. A price is a probability. A risk is a distribution. A decision is a measured bet against uncertainty. The same tools used to value what has not happened yet (stochastic processes, Bayesian estimation, simulation) are the tools for knowing where something is when no one can see it directly. Where others see noise, we see variance. And variance can be measured. Accepting uncertainty is not resignation: it is the most honest way of knowing. In the Socratic tradition, wisdom begins with recognizing how much we do not know.</p>
       <p>That also answers the question of the future. Artificial intelligence is not magic: it is linear algebra, probability and optimization. Whoever understands the equations is not a passenger of the next wave; they steer it. That is the antidote to airplane mode: not to stop thinking because machines think, but to think more deeply because now we can.</p>
       <p>PEHUER has a single premise: explore, explore and explore. To expand through knowledge and contribute to the scientific and human development of our species. Exploring the cosmos and exploring ourselves are, at heart, the same journey: at Delphi the inscription read "know thyself", and every frontier we cross out there returns a question in here.</p>
       <p>Looking far also teaches us to care for what is near. The same mathematics that lets us find our place on another world helps us read, from orbit, a drought or a flood on our own. We don't explore to replace the Earth. We explore, among other things, to understand how exceptional it is: to this day, the only place where we know life arose, and the only one where that life came to ask questions. Perhaps there are others. That, too, is why we explore. If we do not care for what we do not know, then knowing is the first form of care.</p>
@@ -217,5 +223,6 @@
     </footer>
   </div>
   <script type="module" src="../../js/analytics.js"></script>
+  <script src="../../js/consent.js" defer></script>
 </body>
 </html>

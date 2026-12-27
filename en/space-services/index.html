@@ -3,13 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co; worker-src 'self' blob:" />
-  <!-- Google tag (gtag.js) -->
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE0NV5XT8F"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
     gtag('js', new Date());
-
     gtag('config', 'G-HE0NV5XT8F');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -154,7 +160,7 @@
       <p class="lede">We are PEHUER. Our space services are software for missions on the lunar surface: a structured positioning reading and an operational risk verdict. From Argentina, for Latin America and the world.</p>
 
       <h2>Positioning reading</h2>
-      <p>We provide a structured positioning reading: estimated position, uncertainty and risk verdict on the position. The threshold is configurable for each client.</p>
+      <p>We provide a structured positioning reading: estimated position, uncertainty and risk verdict on the position. A protection level is a probabilistic bound associated with a target integrity risk / confidence level: a meter figure is never presented without that probabilistic meaning. The threshold is configurable for each client.</p>
 
       <h2>Quantitative modeling of operational risk</h2>
       <p>Our quantitative framework describes how a lunar position is estimated and how the risk of that estimate is quantified. Statistics that already matured in quantitative finance are complementary to lunar navigation: we apply them to translate precision into a clear operational decision.</p>
@@ -199,5 +205,6 @@
     </footer>
   </div>
   <script type="module" src="../../js/analytics.js"></script>
+  <script src="../../js/consent.js" defer></script>
 </body>
 </html>

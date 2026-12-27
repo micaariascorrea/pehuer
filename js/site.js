@@ -293,7 +293,19 @@ joinForm?.addEventListener("submit", async (e) => {
 });
 
 function matches(r, q) {
-  const blob = [r.name, refText(r, "tipo"), r.agencia, refText(r, "origen"), refText(r, "detalle"), r.kind, r.misiones, r.anio, refText(r, "fuente")]
+  const blob = [
+    r.name,
+    refText(r, "name"),
+    refText(r, "tipo"),
+    r.agencia,
+    refText(r, "agencia"),
+    refText(r, "origen"),
+    refText(r, "detalle"),
+    r.kind,
+    r.misiones,
+    r.anio,
+    refText(r, "fuente"),
+  ]
     .filter((v) => v != null && v !== "")
     .join(" ");
   return fold(blob).includes(q);
@@ -329,10 +341,11 @@ function renderList() {
       if (r.i === activeI) b.classList.add("is-active");
       if (idx === highlight) b.classList.add("is-hl");
       const kicker = kindLabel(r);
+      const displayName = refText(r, "name") || r.name;
       const title =
         (r.kind === "mision" || r.kind === "dato") && r.anio
-          ? `${r.name} · ${r.anio}`
-          : r.name;
+          ? `${displayName} · ${r.anio}`
+          : displayName;
       b.innerHTML =
         (kicker ? `<span class="ref-kicker">${escapeHtml(kicker)}</span>` : "") +
         `<span class="ref-name">${escapeHtml(title)}</span>` +
@@ -353,9 +366,13 @@ function listMeta(r) {
     const inc = r.inclinacion != null ? "i = " + Number(r.inclinacion).toLocaleString(loc) + "°" : refText(r, "tipo");
     const alt =
       r.perilune_km != null && r.apolune_km != null
-        ? r.perilune_km.toLocaleString(loc) + " × " + r.apolune_km.toLocaleString(loc) + " km"
+        ? r.radio_selenocentrico
+          ? t("moon.orbit.radius", {
+              v: r.perilune_km.toLocaleString(loc) + " × " + r.apolune_km.toLocaleString(loc),
+            })
+          : r.perilune_km.toLocaleString(loc) + " × " + r.apolune_km.toLocaleString(loc) + " km"
         : r.altitud_km != null
-          ? "h ≈ " + r.altitud_km + " km"
+          ? t("moon.orbit.altitude", { v: r.altitud_km })
           : "";
     const used = r.misiones
       ? t("moon.meta.missions", { v: r.misiones })
@@ -366,7 +383,8 @@ function listMeta(r) {
   if (r.kind === "mision") {
     const crew = r.tripulada ? t("moon.meta.crew") : t("moon.meta.uncrewed");
     const src = refText(r, "fuente") ? t("moon.meta.source", { v: refText(r, "fuente") }) : "";
-    return [r.agencia || refText(r, "tipo"), crew, fmtCoord(r), src].filter(Boolean).join(" · ");
+    const agency = refText(r, "agencia") || r.agencia || refText(r, "tipo");
+    return [agency, crew, fmtCoord(r), src].filter(Boolean).join(" · ");
   }
   if (r.kind === "dato") {
     const src = refText(r, "fuente") ? t("moon.meta.source", { v: refText(r, "fuente") }) : "";
@@ -397,16 +415,17 @@ function showStatus(text) {
 }
 
 function statusLabel(r) {
+  const name = refText(r, "name") || r.name;
   if (r.kind === "mision") {
-    const base = t(r.tripulada ? "moon.status.crew" : "moon.status.uncrewed", { name: r.name });
+    const base = t(r.tripulada ? "moon.status.crew" : "moon.status.uncrewed", { name });
     return r.anio ? `${base} · ${r.anio}` : base;
   }
-  if (r.kind === "orbita") return t("moon.status.orbit", { name: r.name });
+  if (r.kind === "orbita") return t("moon.status.orbit", { name });
   if (r.kind === "dato") {
-    const base = t("moon.status.data", { name: r.name });
+    const base = t("moon.status.data", { name });
     return r.anio ? `${base} · ${r.anio}` : base;
   }
-  return r.name;
+  return name;
 }
 
 function showMoonLoading() {
@@ -487,6 +506,7 @@ function fly(r) {
     return;
   }
   moon.flyTo(r);
+  if (typeof moon.pinTip === "function") moon.pinTip(r);
   showStatus(statusLabel(r));
 }
 

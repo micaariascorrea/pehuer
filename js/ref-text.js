@@ -23,6 +23,23 @@ const TIPO = {
   "órbita retrógrada distante": "distant retrograde orbit",
 };
 
+const NAME = {
+  "Punto iluminación ridge": "Ridge illumination point",
+  "Punto iluminación ceja": "Rim illumination point",
+  "Polo sur": "South pole",
+  "Polar baja (LLO)": "Low polar (LLO)",
+  "Polar de 50 km": "50 km polar",
+  "Congelada 27°": "Frozen 27°",
+  "Congelada 50°": "Frozen 50°",
+  "Congelada 76°": "Frozen 76°",
+  "Polar de 100 km": "100 km polar",
+  "Elíptica de relé": "Relay elliptical",
+};
+
+const AGENCIA = {
+  URSS: "USSR",
+};
+
 const ORIGEN = {
   "Estudio de iluminación polar (2011)": "Polar illumination study (2011)",
   "Atlas polar lunar": "Lunar polar atlas",
@@ -126,7 +143,8 @@ const DETALLE = {
   204: "Orbit class, not a mission.",
   205: "Polar orbit of ~100 km. The Vikram lander is Chandrayaan-3, not this orbit.",
   206: "254 × 16,941 km, i = 119.25°. Relay satellite, not a landing.",
-  207: "Orbit, not a landing. Perilune ~3,200 km; apolune ~70,000 km.",
+  207:
+    "Orbit, not a landing. 3,200 × 70,000 km is selenocentric radius (perilune ≈ 3,200 km from the Moon’s center; altitude ≈ 1,460 km over the lunar north pole: 3,200 − 1,737.4 km). Distinct from orbits expressed as altitude (h ≈ 100 km).",
   208: "Artemis I was an uncrewed DRO flight; it did not land.",
 };
 
@@ -138,9 +156,20 @@ function pick(map, value) {
 export function refText(r, key) {
   if (!r) return "";
   if (getLang() !== "en") return r[key] || "";
+  if (key === "name") return pick(NAME, r.name);
+  if (key === "agencia") return pick(AGENCIA, r.agencia);
   if (key === "tipo") return pick(TIPO, r.tipo);
   if (key === "origen") return pick(ORIGEN, r.origen);
   if (key === "fuente") return pick(FUENTE, r.fuente);
   if (key === "detalle") return DETALLE[r.i] || r.detalle || "";
   return r[key] || "";
+}
+
+/** Safe https URL for a reference source, or empty string. */
+export function refFuenteUrl(r) {
+  if (!r) return "";
+  const url = r.fuenteUrl || r.url || "";
+  if (typeof url !== "string") return "";
+  if (!/^https:\/\//i.test(url)) return "";
+  return url;
 }

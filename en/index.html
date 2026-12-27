@@ -3,13 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co; worker-src 'self' blob:" />
-  <!-- Google tag (gtag.js) -->
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE0NV5XT8F"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
     gtag('js', new Date());
-
     gtag('config', 'G-HE0NV5XT8F');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -80,7 +86,7 @@
           <img class="brand-mark" src="../assets/mark.png?v=5" alt="PEHUER" />
         </div>
         <div class="tabs">
-          <div class="tabs-tablist" role="tablist" aria-label="Secciones" data-i18n-aria="nav.sections">
+          <div class="tabs-tablist" role="tablist" aria-label="Sections" data-i18n-aria="nav.sections">
             <button class="tab is-active" data-tab="home" type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" aria-posinset="1" aria-setsize="4">
               <span class="tab-ear left"></span>
               <img class="tab-icon" src="../assets/mark.png?v=5" alt="" />
@@ -106,7 +112,7 @@
             <span class="tab-label" data-i18n="nav.manifesto">Manifesto</span>
             <span class="tab-ear right"></span>
           </a>
-          <div class="tabs-tablist" role="tablist" aria-label="Secciones" data-i18n-aria="nav.sections">
+          <div class="tabs-tablist" role="tablist" aria-label="Sections" data-i18n-aria="nav.sections">
             <button class="tab" data-tab="sumate" type="button" role="tab" id="tab-sumate" aria-controls="panel-unite" aria-selected="false" aria-posinset="4" aria-setsize="4">
               <span class="tab-ear left"></span>
               <img class="tab-icon" src="../assets/mark.png?v=5" alt="" />
@@ -115,7 +121,7 @@
             </button>
           </div>
         </div>
-        <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="nav.lang">
+        <div class="lang" role="group" aria-label="Language" data-i18n-aria="nav.lang">
           <button type="button" class="lang-btn is-on" data-set-lang="es" aria-pressed="true">ES</button>
           <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
         </div>
@@ -176,7 +182,7 @@
                 <div class="step-n">03</div>
                 <div>
                   <h3 data-i18n="home.step3.title">Network environment</h3>
-                  <p data-i18n="home.step3.body">Each asset that uses PEHUER contributes and receives cross-corrections. The network improves with each mission: the more assets, the more precise for everyone.</p>
+                  <p data-i18n="home.step3.body">Each asset that uses PEHUER contributes and receives cross-corrections. The network improves with each mission: the more assets, the more precise for everyone, up to the floor set by common or correlated errors.</p>
                 </div>
               </article>
             </div>
@@ -196,7 +202,7 @@
             </article>
             <article class="sys-block">
               <h3 data-i18n="sys.unc.title">Uncertainty</h3>
-              <p data-i18n="sys.unc.body">We provide the margin the operation works with on that estimate: a confidence reading for the decision.</p>
+              <p data-i18n="sys.unc.body">We provide the margin the operation works with on that estimate. A protection level is a probabilistic bound associated with a target integrity risk / confidence level: a meter figure is never presented without that probabilistic meaning.</p>
             </article>
             <article class="sys-block">
               <h3 data-i18n="sys.ver.title">Verdict</h3>
@@ -333,7 +339,7 @@
         <aside class="moon-side">
           <h2 data-i18n="moon.title">References and their sources</h2>
           <div class="search-wrap">
-            <input id="ref-search" type="search" placeholder="Buscar cráter, órbita o misión" data-i18n-placeholder="moon.search" autocomplete="off" />
+            <input id="ref-search" type="search" placeholder="Search crater, orbit or mission" data-i18n-placeholder="moon.search" autocomplete="off" />
           </div>
           <div class="ref-meta" id="ref-count"></div>
           <div class="ref-list" id="ref-list"></div>
@@ -356,7 +362,8 @@
             <p class="moon-tip-fuente" hidden></p>
             <p class="moon-tip-detalle" hidden></p>
           </div>
-          <canvas id="moon-canvas" aria-label="Globo 3D de la Luna" data-i18n-aria="moon.canvas"></canvas>
+          <canvas id="moon-canvas" aria-label="3D globe of the Moon" data-i18n-aria="moon.canvas"></canvas>
+          <p class="moon-basemap" data-i18n="moon.basemap">Base map: NASA / LRO (Lunar Reconnaissance Orbiter — LROC / LOLA)</p>
         </div>
       </section>
 
@@ -426,7 +433,7 @@
   </div>
   <div class="form-overlay" id="join-overlay" hidden>
     <div class="form-modal" role="dialog" aria-modal="true" aria-labelledby="join-title">
-      <button class="form-close" type="button" data-i18n-aria="form.close" aria-label="Cerrar">×</button>
+      <button class="form-close" type="button" data-i18n-aria="form.close" aria-label="Close">×</button>
       <h2 id="join-title" data-i18n="form.title">Write to us</h2>
       <form id="join-form" novalidate>
         <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -448,5 +455,6 @@
     </div>
   </div>
   <script type="module" src="../js/site.js?v=h1v3"></script>
+  <script src="../js/consent.js" defer></script>
 </body>
 </html>

@@ -3,13 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co; worker-src 'self' blob:" />
-  <!-- Google tag (gtag.js) -->
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE0NV5XT8F"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
     gtag('js', new Date());
-
     gtag('config', 'G-HE0NV5XT8F');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -176,7 +182,7 @@
                 <div class="step-n">03</div>
                 <div>
                   <h3 data-i18n="home.step3.title">Entorno de Red</h3>
-                  <p data-i18n="home.step3.body">Cada activo que usa PEHUER aporta y recibe correcciones cruzadas. La red mejora con cada misión: cuantos más activos, más precisa para todos.</p>
+                  <p data-i18n="home.step3.body">Cada activo que usa PEHUER aporta y recibe correcciones cruzadas. La red mejora con cada misión: cuantos más activos, más precisa para todos, hasta el piso que imponen los errores comunes o correlacionados.</p>
                 </div>
               </article>
             </div>
@@ -196,7 +202,7 @@
             </article>
             <article class="sys-block">
               <h3 data-i18n="sys.unc.title">Incertidumbre</h3>
-              <p data-i18n="sys.unc.body">Brindamos el margen con el que la operación trabaja sobre esa estimación: una lectura de confianza para decidir.</p>
+              <p data-i18n="sys.unc.body">Brindamos el margen con el que la operación trabaja sobre esa estimación. El nivel de protección es un bound probabilístico asociado a un riesgo de integridad / nivel de confianza objetivo: la cifra en metros no se presenta sin ese significado probabilístico.</p>
             </article>
             <article class="sys-block">
               <h3 data-i18n="sys.ver.title">Veredicto</h3>
@@ -357,6 +363,7 @@
             <p class="moon-tip-detalle" hidden></p>
           </div>
           <canvas id="moon-canvas" aria-label="Globo 3D de la Luna" data-i18n-aria="moon.canvas"></canvas>
+          <p class="moon-basemap" data-i18n="moon.basemap">Mapa base: NASA / LRO (Lunar Reconnaissance Orbiter — LROC / LOLA)</p>
         </div>
       </section>
 
@@ -448,5 +455,6 @@
     </div>
   </div>
   <script type="module" src="js/site.js?v=h1v3"></script>
+  <script src="js/consent.js" defer></script>
 </body>
 </html>
