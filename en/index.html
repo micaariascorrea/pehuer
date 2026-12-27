@@ -2,6 +2,7 @@
 <html lang="en" data-root="..">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co; worker-src 'self' blob:" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE0NV5XT8F"></script>
   <script>
@@ -40,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=Explorar%20para%20ser%20libresExplore%20to%20be%20free&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/site.css?v=demo34" />
+  <link rel="stylesheet" href="../css/site.css?v=demo35" />
   <script type="importmap">
   {
     "imports": {
@@ -341,6 +342,7 @@
           <div class="moon-loader" id="moon-loader">
             <img src="../assets/mark.png?v=5" alt="" loading="lazy" decoding="async" />
             <p id="moon-loader-text" data-i18n="moon.loading">Loading lunar globe…</p>
+            <button type="button" class="moon-retry" id="moon-retry" hidden data-i18n="moon.retry">Retry</button>
           </div>
           <div class="moon-status" id="moon-status"></div>
           <div class="moon-tip" id="moon-tip" hidden>
@@ -427,7 +429,7 @@
       <button class="form-close" type="button" data-i18n-aria="form.close" aria-label="Cerrar">×</button>
       <h2 id="join-title" data-i18n="form.title">Write to us</h2>
       <form id="join-form" novalidate>
-        <input type="text" name="_gotcha" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <label>
           <span data-i18n="form.email">Email</span>
           <input id="join-email" name="email" type="email" required autocomplete="email" />
