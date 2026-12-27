@@ -1112,6 +1112,29 @@ h2 {
 
 .moon-loader p { margin: 0; max-width: 38ch; font-size: 14px; }
 
+.moon-retry {
+  margin-top: 4px;
+  border: 1px solid var(--pink);
+  background: transparent;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.moon-retry:hover {
+  background: var(--pink-dim);
+}
+
+.moon-loader.is-error .moon-retry[hidden] {
+  display: none;
+}
+
 .moon-pct {
   font-size: 12px;
   color: var(--cream-mute);
@@ -1896,7 +1919,62 @@ body:has(.seo-shell) {
   .brand-lockup { display: none; }
   .brand-mark { display: block; }
   .brand { padding: 0 10px 8px 2px; margin-right: 0; }
-  .chrome-top { height: 60px; }
+  /* Two-row chrome for the full tablet band (≤860px), not only ≤480px. */
+  :root { --chrome-h: 118px; }
+  .chrome-top {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "brand lang"
+      "tabs tabs";
+    height: auto;
+    align-items: center;
+    padding: 8px 8px 0;
+    gap: 6px 8px;
+  }
+  .seo-shell .chrome-top:not(:has(.tabs)) {
+    grid-template-areas: "brand lang";
+    padding-bottom: 8px;
+  }
+  .brand {
+    grid-area: brand;
+    padding: 0;
+    margin: 0;
+    border-right: 0;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .lang,
+  .seo-lang {
+    grid-area: lang;
+    justify-self: end;
+    margin: 0 0 2px;
+    height: auto;
+    min-height: 44px;
+  }
+  .tabs {
+    grid-area: tabs;
+    width: 100%;
+  }
+  .tab {
+    padding: 0 6px;
+    margin: 0;
+    font-size: 12px;
+  }
+  .tabs > .tab:first-child,
+  .tabs > .tabs-tablist:first-child > .tab:first-child { margin-left: 0; }
+  .tab-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lang-btn {
+    padding: 0 10px;
+    font-size: 10px;
+    min-width: 44px;
+    min-height: 44px;
+  }
   .sys-demo-stage {
     height: min(52dvh, 420px);
     min-height: 240px;
@@ -1945,15 +2023,6 @@ body:has(.seo-shell) {
     padding: 12px 14px;
     min-height: 44px;
   }
-  .lang {
-    height: auto;
-    min-height: 44px;
-  }
-  .lang-btn {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 12px;
-  }
   .form-overlay {
     place-items: start center;
   }
@@ -1983,67 +2052,17 @@ body:has(.seo-shell) {
   .footer-mail {
     padding: 8px 12px 8px 0;
   }
-  .seo-lang {
-    height: auto;
-    min-height: 44px;
-  }
   .seo-prose {
     padding: 32px 20px 64px;
   }
 }
 
 @media (max-width: 480px) {
-  :root { --chrome-h: 118px; }
-  .chrome-top {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-      "brand lang"
-      "tabs tabs";
-    height: auto;
-    align-items: center;
-    padding: 8px 8px 0;
-    gap: 6px 8px;
-  }
-  .seo-shell .chrome-top:not(:has(.tabs)) {
-    grid-template-areas: "brand lang";
-    padding-bottom: 8px;
-  }
-  .brand {
-    grid-area: brand;
-    padding: 0;
-    margin: 0;
-    border-right: 0;
-  }
-  .brand-mark {
-    width: 28px;
-    height: 28px;
-  }
-  .lang,
-  .seo-lang {
-    grid-area: lang;
-    justify-self: end;
-    margin: 0 0 2px;
-  }
-  .tabs {
-    grid-area: tabs;
-    width: 100%;
-  }
   .tab {
     padding: 0 4px;
-    margin: 0;
     font-size: 11px;
-  }
-  .tabs > .tab:first-child,
-  .tabs > .tabs-tablist:first-child > .tab:first-child { margin-left: 0; }
-  .tab-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
   .lang-btn {
     padding: 0 8px;
-    font-size: 10px;
-    min-width: 44px;
-    min-height: 44px;
   }
 }

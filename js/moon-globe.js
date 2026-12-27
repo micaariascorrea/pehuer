@@ -54,19 +54,54 @@ function orbitNormal(ref) {
   return new THREE.Vector3().crossVectors(a, b).normalize();
 }
 
+function webglSupported() {
+  try {
+    const probe = document.createElement("canvas");
+    return !!(
+      probe.getContext("webgl2") ||
+      probe.getContext("webgl") ||
+      probe.getContext("experimental-webgl")
+    );
+  } catch (_) {
+    return false;
+  }
+}
+
+function failedGlobe(err) {
+  return {
+    ready: Promise.reject(err),
+    setRefs() {},
+    highlight() {},
+    flyTo() {},
+    wideShot() {},
+    setPaused() {},
+    resize() {},
+    dispose() {},
+  };
+}
+
 export function createMoonGlobe(canvas, opts = {}) {
   const interactive = opts.interactive !== false;
   const flyStep = opts.flyStep ?? 0.035;
   const zoomIn = opts.zoomIn ?? 0.94;
   const pinScale = opts.pinScale ?? 0.028;
 
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: true,
-    alpha: false,
-    premultipliedAlpha: false,
-    powerPreference: "high-performance",
-  });
+  if (!webglSupported()) {
+    return failedGlobe(new Error("WebGL unavailable"));
+  }
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: false,
+      premultipliedAlpha: false,
+      powerPreference: "high-performance",
+    });
+  } catch (err) {
+    return failedGlobe(err);
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, interactive ? 1.5 : 1.25));
   renderer.setClearColor(0x000000, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -270,43 +305,36 @@ export function createMoonGlobe(canvas, opts = {}) {
     canvas.parentElement?.classList.add("is-ready");
   }
 
-  const colorReady = new Promise((resolve, reject) => {
-    loader.load(
-      moonMap,
-      (tex) => {
-        applyColor(tex);
-        resolve();
-      },
-      undefined,
-      reject
-    );
-  });
-
-  if (opts.dem !== false) {
-    loader.load(demMap, (tex) => {
-      tex.colorSpace = THREE.NoColorSpace;
-      tex.anisotropy = Math.min(4, maxAniso);
-      moon.material.displacementMap = tex;
-      moon.material.displacementScale = 0.05;
-      moon.material.displacementBias = -0.018;
-      moon.material.needsUpdate = true;
+  function loadTexture(url) {
+    return new Promise((resolve, reject) => {
+      loader.load(url, resolve, undefined, () => reject(new Error("Texture failed: " + url)));
     });
   }
 
-  const pinReady = new Promise((resolve, reject) => {
-    loader.load(
-      pinMap,
-      (tex) => {
-        tex.colorSpace = THREE.SRGBColorSpace;
-        tex.premultiplyAlpha = false;
-        tex.needsUpdate = true;
-        pinTex = tex;
-        resolve();
-      },
-      undefined,
-      reject
-    );
+  const colorReady = loadTexture(moonMap).then((tex) => {
+    applyColor(tex);
   });
+
+  const demReady =
+    opts.dem === false
+      ? Promise.resolve()
+      : loadTexture(demMap).then((tex) => {
+          tex.colorSpace = THREE.NoColorSpace;
+          tex.anisotropy = Math.min(4, maxAniso);
+          moon.material.displacementMap = tex;
+          moon.material.displacementScale = 0.05;
+          moon.material.displacementBias = -0.018;
+          moon.material.needsUpdate = true;
+        });
+
+  const pinReady = loadTexture(pinMap).then((tex) => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.premultiplyAlpha = false;
+    tex.needsUpdate = true;
+    pinTex = tex;
+  });
+
+  const assetsReady = Promise.all([colorReady, demReady, pinReady]);
 
   let fly = null;
   let selected = null;
@@ -540,14 +568,16 @@ export function createMoonGlobe(canvas, opts = {}) {
   ro.observe(canvas.parentElement);
 
   sizeToStage();
-  canvas.parentElement?.classList.add("is-ready");
   if (opts.autoStart !== false) tick();
-  pinReady.then(() => {
-    if (pendingRefs) setRefs(pendingRefs);
-  });
+  assetsReady
+    .then(() => {
+      canvas.parentElement?.classList.add("is-ready");
+      if (pendingRefs) setRefs(pendingRefs);
+    })
+    .catch(() => {});
 
   return {
-    ready: colorReady,
+    ready: assetsReady,
     setRefs,
     highlight,
     flyTo,
@@ -560,6 +590,7 @@ export function createMoonGlobe(canvas, opts = {}) {
       ro.disconnect();
       if (controls) controls.dispose();
       renderer.dispose();
+      canvas.parentElement?.classList.remove("is-ready");
     },
   };
 }

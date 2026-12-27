@@ -1,4 +1,4 @@
-import { apply, setLang, t, locale, ROOT, maybeDetectLang } from "./i18n.js?v=i18n14";
+import { apply, setLang, t, locale, ROOT, maybeDetectLang } from "./i18n.js";
 import { refText } from "./ref-text.js";
 import { trackSection } from "./analytics.js";
 
@@ -12,7 +12,12 @@ document.querySelectorAll("[data-set-lang]").forEach((btn) => {
     setLang(btn.getAttribute("data-set-lang"));
     renderList();
     if (loaderText && loader && !loader.classList.contains("is-hide") && !moonReady) {
-      loaderText.textContent = t("moon.loading");
+      if (loader.classList.contains("is-error")) {
+        loaderText.textContent = t("moon.fail");
+        if (moonRetry) moonRetry.textContent = t("moon.retry");
+      } else {
+        loaderText.textContent = t("moon.loading");
+      }
     }
   });
 });
@@ -35,6 +40,7 @@ const countEl = document.getElementById("ref-count");
 const canvas = document.getElementById("moon-canvas");
 const loader = document.getElementById("moon-loader");
 const loaderText = document.getElementById("moon-loader-text");
+const moonRetry = document.getElementById("moon-retry");
 const status = document.getElementById("moon-status");
 const heroVideo = document.getElementById("hero-video");
 
@@ -403,9 +409,39 @@ function statusLabel(r) {
   return r.name;
 }
 
+function showMoonLoading() {
+  if (!loader) return;
+  loader.classList.remove("is-hide", "is-error");
+  if (loaderText) loaderText.textContent = t("moon.loading");
+  if (moonRetry) moonRetry.hidden = true;
+}
+
+function showMoonError() {
+  if (!loader) return;
+  loader.classList.remove("is-hide");
+  loader.classList.add("is-error");
+  if (loaderText) loaderText.textContent = t("moon.fail");
+  if (moonRetry) {
+    moonRetry.hidden = false;
+    moonRetry.textContent = t("moon.retry");
+  }
+}
+
+function resetMoonInstance() {
+  if (moon) {
+    try {
+      moon.dispose();
+    } catch (_) {}
+  }
+  moon = null;
+  moonReady = false;
+  moonStarting = false;
+}
+
 async function startMoon() {
   if (moon || moonStarting) return;
   moonStarting = true;
+  showMoonLoading();
   try {
     const { createMoonGlobe } = await import(MOON_MOD);
     moon = createMoonGlobe(canvas, {
@@ -417,11 +453,11 @@ async function startMoon() {
     });
     moon.setRefs(refs);
     moon.resize();
-    try {
-      await moon.ready;
-    } catch (_) {}
+    await moon.ready;
     moonReady = true;
     loader.classList.add("is-hide");
+    loader.classList.remove("is-error");
+    if (moonRetry) moonRetry.hidden = true;
     moon.resize();
     const onMoon = document.querySelector('[data-panel="moon"]').classList.contains("is-active");
     moon.setPaused(!onMoon);
@@ -431,12 +467,16 @@ async function startMoon() {
       fly(r);
     }
   } catch (err) {
-    if (loaderText) {
-      loaderText.textContent = t("moon.fail");
-    }
+    resetMoonInstance();
+    showMoonError();
     console.error(err);
   }
 }
+
+moonRetry?.addEventListener("click", () => {
+  resetMoonInstance();
+  startMoon();
+});
 
 function fly(r) {
   activeI = r.i;
