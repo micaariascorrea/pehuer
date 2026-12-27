@@ -265,6 +265,12 @@ joinForm?.addEventListener("submit", async (e) => {
     joinEmail.focus();
     return;
   }
+  if (joinForm.elements._honey?.value) {
+    setJoinStatus("ok", t("form.ok"));
+    joinForm.reset();
+    joinSubject.value = t(joinKey);
+    return;
+  }
   if (joinSubmit) joinSubmit.disabled = true;
   setJoinStatus("", t("form.sending"));
   try {
@@ -375,7 +381,7 @@ function listMeta(r) {
           ? t("moon.orbit.altitude", { v: r.altitud_km })
           : "";
     const used = r.misiones
-      ? t("moon.meta.missions", { v: r.misiones })
+      ? t("moon.meta.missions", { v: refText(r, "misiones") })
       : t("moon.meta.orbitClass");
     const src = refText(r, "fuente") ? t("moon.meta.source", { v: refText(r, "fuente") }) : "";
     return [refText(r, "tipo"), inc, alt, used, src].filter(Boolean).join(" · ");

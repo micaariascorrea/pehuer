@@ -148,6 +148,12 @@ const DETALLE = {
   208: "Artemis I was an uncrewed DRO flight; it did not land.",
 };
 
+const MISIONES = {
+  "CAPSTONE (NASA / Advanced Space, 2022); Gateway (NASA, en pausa)":
+    "CAPSTONE (NASA / Advanced Space, 2022); Gateway (NASA, on hold)",
+};
+const PERIODO = { "26,18 h": "26.18 h", "≈6,5 d": "≈6.5 d" };
+
 function pick(map, value) {
   if (!value) return "";
   return map[value] || value;
@@ -162,6 +168,8 @@ export function refText(r, key) {
   if (key === "origen") return pick(ORIGEN, r.origen);
   if (key === "fuente") return pick(FUENTE, r.fuente);
   if (key === "detalle") return DETALLE[r.i] || r.detalle || "";
+  if (key === "misiones") return pick(MISIONES, r.misiones);
+  if (key === "periodo") return pick(PERIODO, r.periodo);
   return r[key] || "";
 }
 

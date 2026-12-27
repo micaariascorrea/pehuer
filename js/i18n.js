@@ -43,7 +43,7 @@ export const STRINGS = {
       "Estimamos dónde está el activo, en el marco de referencia declarado, a partir de las observaciones disponibles.",
     "sys.unc.title": "Incertidumbre",
     "sys.unc.body":
-      "Brindamos el margen con el que la operación trabaja sobre esa estimación. El nivel de protección es un bound probabilístico asociado a un riesgo de integridad / nivel de confianza objetivo: la cifra en metros no se presenta sin ese significado probabilístico.",
+      "Brindamos el margen con el que la operación trabaja sobre esa estimación: una lectura de confianza para decidir.",
     "sys.ver.title": "Veredicto",
     "sys.ver.body":
       "RIESGO ACEPTABLE o RIESGO EXCEDIDO, sobre esta posición. El umbral es configurable por cada cliente.",
@@ -188,7 +188,7 @@ export const STRINGS = {
       "We estimate where the asset is, in the declared reference frame, from the observations available.",
     "sys.unc.title": "Uncertainty",
     "sys.unc.body":
-      "We provide the margin the operation works with on that estimate. A protection level is a probabilistic bound associated with a target integrity risk / confidence level: a meter figure is never presented without that probabilistic meaning.",
+      "We provide the margin the operation works with on that estimate: a confidence reading for the decision.",
     "sys.ver.title": "Verdict",
     "sys.ver.body":
       "RISK ACCEPTABLE or RISK EXCEEDED, on this position. The threshold is configurable for each client.",

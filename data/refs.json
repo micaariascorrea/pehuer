@@ -8,7 +8,7 @@
     "lon": -137.31,
     "origen": "Estudio de iluminación polar (2011)",
     "fuente": "Mazarico et al. · iluminación polar (2011)",
-    "fuenteUrl": "https://ntrs.nasa.gov/citations/20110013059"
+    "fuenteUrl": "https://ntrs.nasa.gov/citations/20120010094"
   },
   {
     "i": 2,
@@ -19,7 +19,7 @@
     "lon": -155.73,
     "origen": "Estudio de iluminación polar (2011)",
     "fuente": "Mazarico et al. · iluminación polar (2011)",
-    "fuenteUrl": "https://ntrs.nasa.gov/citations/20110013059"
+    "fuenteUrl": "https://ntrs.nasa.gov/citations/20120010094"
   },
   {
     "i": 3,
@@ -847,7 +847,7 @@
     "periodo": "≈6,5 d",
     "origen": "Clase de órbita cislunar",
     "fuente": "NASA · CAPSTONE / Gateway",
-    "misiones": "CAPSTONE (NASA / Advanced Space, 2022); Gateway (NASA, planificada)",
+    "misiones": "CAPSTONE (NASA / Advanced Space, 2022); Gateway (NASA, en pausa)",
     "detalle": "Órbita, no un alunizaje. 3.200 × 70.000 km es radio selenocéntrico (perilunio ≈ 3.200 km desde el centro de la Luna; altitud ≈ 1.460 km sobre el polo norte lunar: 3.200 − 1.737,4 km). Distinto de órbitas expresadas en altitud (h ≈ 100 km).",
     "fuenteUrl": "https://www.nasa.gov/mission/capstone/",
     "radio_selenocentrico": true

@@ -27,15 +27,7 @@
   }
 
   function cookiesHref() {
-    var path = location.pathname || "/";
-    if (en) {
-      if (path.indexOf("/en/cookies") !== -1) return "./";
-      if (/\/en\/?$/.test(path) || /\/en\/index\.html$/.test(path)) return "cookies/";
-      return "../cookies/";
-    }
-    if (path.indexOf("/cookies") !== -1) return "./";
-    if (path === "/" || /\/index\.html$/.test(path)) return "cookies/";
-    return "../cookies/";
+    return en ? "/en/cookies/" : "/cookies/";
   }
 
   function removeBanner() {
