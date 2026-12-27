@@ -3,13 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co; worker-src 'self' blob:" />
-  <!-- Google tag (gtag.js) -->
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE0NV5XT8F"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
     gtag('js', new Date());
-
     gtag('config', 'G-HE0NV5XT8F');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -44,12 +50,12 @@
     <main class="legal-prose">
       <a class="legal-back" href="../">← PEHUER</a>
       <h1>Cookie Policy</h1>
-      <p class="legal-updated">Last updated: 20/12/2026</p>
+      <p class="legal-updated">Last updated: 27/12/2026</p>
       <p>This policy explains how www.pehuer.com (the “Site”), operated by PEHUER SPACE, uses cookies and similar technologies. It complements our <a href="../privacy/">Privacy Policy</a>.</p>
       <h2>1. What cookies are</h2>
       <p>Cookies are small files a website stores on your device. Similar technologies such as localStorage work in a comparable way. In this policy we use “cookies” for all of them.</p>
       <h2>2. What we use</h2>
-      <p><strong>Strictly necessary and preferences.</strong> They let the Site work and remember choices such as language (Spanish or English). They do not require consent because without them the Site cannot provide the service you asked for.</p>
+      <p><strong>Strictly necessary and preferences.</strong> They let the Site work and remember choices such as language (Spanish or English) and your analytics cookie decision. They do not require consent because without them the Site cannot provide the service you asked for.</p>
       <table>
         <thead>
           <tr><th>Name</th><th>Type</th><th>Purpose</th><th>Duration</th></tr>
@@ -62,23 +68,48 @@
             <td>Until you delete it</td>
           </tr>
           <tr>
+            <td><code>pehuer-consent-analytics</code></td>
+            <td>localStorage (first-party)</td>
+            <td>Remember whether you accepted or declined analytics cookies</td>
+            <td>Until you delete it</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>Analytics (require consent).</strong> We use Google Analytics 4 (<code>G-HE0NV5XT8F</code>), a service provided by Google LLC, to compile usage statistics and measure visits to the Site: pages viewed, sections consulted, interactions such as clicks on our email address or submissions of the Join form, and general data such as country, device or browser. We operate with <em>Google Consent Mode v2</em>: until you accept, <code>analytics_storage</code> stays <code>denied</code> and GA4 does not use analytics cookies. If you accept, Google Analytics may set the <code>_ga</code> and <code>_ga_HE0NV5XT8F</code> cookies, which last up to 2 years. We use this information only in aggregate form and do not use it to identify you. We do not use advertising or cross-site tracking cookies.</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Purpose</th><th>Duration</th></tr>
+        </thead>
+        <tbody>
+          <tr>
             <td><code>_ga</code></td>
             <td>Cookie (Google Analytics 4)</td>
-            <td>Distinguish visitors to compile usage statistics and measure visits to the Site</td>
+            <td>Distinguish visitors to compile usage statistics and measure visits to the Site (only if you accept)</td>
             <td>Up to 2 years</td>
           </tr>
           <tr>
             <td><code>_ga_HE0NV5XT8F</code></td>
             <td>Cookie (Google Analytics 4)</td>
-            <td>Keep session state to compile usage statistics and measure visits to the Site</td>
+            <td>Keep session state to compile usage statistics (only if you accept)</td>
             <td>Up to 2 years</td>
           </tr>
         </tbody>
       </table>
-      <p><strong>Third parties.</strong> The Site loads fonts from Google Fonts, which may receive your IP address. The lunar globe and the rest of the interface are served from our hosting. We use Google Analytics 4, a service provided by Google LLC, to compile usage statistics and measure visits to the Site: pages viewed, sections consulted, interactions such as clicks on our email address or submissions of the Join form, and general data such as country, device or browser. For this purpose, Google Analytics sets the <code>_ga</code> and <code>_ga_HE0NV5XT8F</code> cookies, which last up to 2 years. We use this information only in aggregate form and do not use it to identify you. We do not use advertising or cross-site tracking cookies.</p>
+
+      <div class="consent-controls" id="consent-controls">
+        <p id="consent-status">Current preference: not set yet.</p>
+        <div class="consent-banner-actions">
+          <button type="button" class="consent-btn consent-btn-primary" id="consent-accept">Accept analytics</button>
+          <button type="button" class="consent-btn consent-btn-secondary" id="consent-decline">Decline analytics</button>
+          <button type="button" class="consent-btn consent-btn-secondary" id="consent-reset">Reset choice</button>
+        </div>
+      </div>
+
+      <p><strong>Third parties.</strong> The Site loads fonts from Google Fonts, which may receive your IP address. The lunar globe and the rest of the interface are served from our hosting.</p>
       <p>When you send the Join form, the message is transmitted through FormSubmit so it reaches info@pehuer.com. That happens only when you submit it.</p>
       <h2>3. How to manage cookies</h2>
-      <p>You can block or delete cookies and site data in your browser settings (Chrome, Firefox, Safari, Edge). If you block local storage, the Site may not remember the selected language.</p>
+      <p>You can change your analytics preference on this page, or block or delete cookies and site data in your browser settings (Chrome, Firefox, Safari, Edge). If you block local storage, the Site may not remember the selected language or your cookie preference.</p>
       <p>You can also turn off Google Analytics on all websites with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics opt-out browser add-on</a>. If you block or delete analytics cookies, the Site keeps working normally.</p>
       <h2>4. Changes</h2>
       <p>We may update this policy if the cookies we use change. The current version will always be on this page.</p>
@@ -98,5 +129,6 @@
       </div>
     </footer>
   </div>
+  <script src="../../js/consent.js" defer></script>
 </body>
 </html>

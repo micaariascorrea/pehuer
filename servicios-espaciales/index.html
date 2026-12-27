@@ -3,13 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co; worker-src 'self' blob:" />
-  <!-- Google tag (gtag.js) -->
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE0NV5XT8F"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
     gtag('js', new Date());
-
     gtag('config', 'G-HE0NV5XT8F');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -154,7 +160,7 @@
       <p class="lede">Somos PEHUER. Nuestros servicios espaciales son software para misiones en la superficie lunar: una lectura de posicionamiento estructurada y un veredicto operativo de riesgo. Desde Argentina, para Latinoamérica y el mundo.</p>
 
       <h2>Lectura de posicionamiento</h2>
-      <p>Proveemos una lectura de posicionamiento estructurada: posición estimada, incertidumbre y veredicto de riesgo sobre la posición. El umbral es configurable por cada cliente.</p>
+      <p>Proveemos una lectura de posicionamiento estructurada: posición estimada, incertidumbre y veredicto de riesgo sobre la posición. El nivel de protección es un bound probabilístico asociado a un riesgo de integridad / nivel de confianza objetivo: la cifra en metros no se presenta sin ese significado probabilístico. El umbral es configurable por cada cliente.</p>
 
       <h2>Modelado cuantitativo del riesgo operativo</h2>
       <p>Nuestro marco cuantitativo describe cómo se estima una posición lunar y cómo se cuantifica el riesgo de esa estimación. La estadística que ya maduró en las finanzas cuantitativas es complementaria a la navegación lunar: la aplicamos para traducir la precisión en una decisión operativa clara.</p>
@@ -199,5 +205,6 @@
     </footer>
   </div>
   <script type="module" src="../js/analytics.js"></script>
+  <script src="../js/consent.js" defer></script>
 </body>
 </html>

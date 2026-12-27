@@ -3,13 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co; worker-src 'self' blob:" />
-  <!-- Google tag (gtag.js) -->
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE0NV5XT8F"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
     gtag('js', new Date());
-
     gtag('config', 'G-HE0NV5XT8F');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -44,14 +50,14 @@
     <main class="legal-prose">
       <a class="legal-back" href="../">← PEHUER</a>
       <h1>Política de Cookies</h1>
-      <p class="legal-updated">Última actualización: 20/12/2026</p>
+      <p class="legal-updated">Última actualización: 27/12/2026</p>
       <p>Esta política explica cómo www.pehuer.com (el “Sitio”), operado por PEHUER SPACE, usa cookies y tecnologías similares. Complementa nuestra <a href="../privacidad/">Política de Privacidad</a>.</p>
 
       <h2>1. Qué son las cookies</h2>
       <p>Las cookies son pequeños archivos que un sitio web guarda en tu dispositivo cuando lo visitás. Tecnologías similares, como el almacenamiento local del navegador (localStorage), cumplen funciones parecidas. En esta política usamos “cookies” para referirnos a todas ellas.</p>
 
       <h2>2. Qué cookies usamos</h2>
-      <p><strong>Estrictamente necesarias y de preferencias.</strong> Permiten que el Sitio funcione y recuerde tus elecciones, como el idioma (español o inglés). No requieren tu consentimiento porque sin ellas el Sitio no puede prestar el servicio que pedís.</p>
+      <p><strong>Estrictamente necesarias y de preferencias.</strong> Permiten que el Sitio funcione y recuerde tus elecciones, como el idioma (español o inglés) y tu decisión sobre cookies de analítica. No requieren tu consentimiento porque sin ellas el Sitio no puede prestar el servicio que pedís.</p>
       <table>
         <thead>
           <tr>
@@ -69,31 +75,61 @@
             <td>Hasta que la borres</td>
           </tr>
           <tr>
+            <td><code>pehuer-consent-analytics</code></td>
+            <td>localStorage (propia)</td>
+            <td>Recordar si aceptaste o rechazaste las cookies de analítica</td>
+            <td>Hasta que la borres</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>Analíticas (requieren consentimiento).</strong> Usamos Google Analytics 4 (<code>G-HE0NV5XT8F</code>), un servicio de Google LLC, para elaborar estadísticas de uso y medir las visitas al Sitio: páginas vistas, secciones consultadas, interacciones como los clics en nuestro correo o el envío del formulario de “Sumate”, y datos generales como el país, el dispositivo o el navegador. Operamos con <em>Google Consent Mode v2</em>: hasta que aceptés, <code>analytics_storage</code> permanece en <code>denied</code> y GA4 no usa cookies de analítica. Si aceptás, Google Analytics puede instalar las cookies <code>_ga</code> y <code>_ga_HE0NV5XT8F</code>, que duran hasta 2 años. Usamos esa información solo de forma agregada y no la usamos para identificarte. No usamos cookies publicitarias ni de seguimiento entre sitios.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Finalidad</th>
+            <th>Duración</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
             <td><code>_ga</code></td>
             <td>Cookie (Google Analytics 4)</td>
-            <td>Distinguir visitantes para elaborar estadísticas de uso y medir las visitas al Sitio</td>
+            <td>Distinguir visitantes para elaborar estadísticas de uso y medir las visitas al Sitio (solo si aceptás)</td>
             <td>Hasta 2 años</td>
           </tr>
           <tr>
             <td><code>_ga_HE0NV5XT8F</code></td>
             <td>Cookie (Google Analytics 4)</td>
-            <td>Mantener el estado de la sesión para elaborar estadísticas de uso y medir las visitas al Sitio</td>
+            <td>Mantener el estado de la sesión para elaborar estadísticas de uso (solo si aceptás)</td>
             <td>Hasta 2 años</td>
           </tr>
         </tbody>
       </table>
-      <p><strong>De terceros.</strong> El Sitio carga tipografías desde Google Fonts, lo que puede implicar que ese proveedor reciba tu dirección IP. El globo lunar y el resto de la interfaz se sirven desde nuestro hosting. Usamos Google Analytics 4, un servicio de Google LLC, para elaborar estadísticas de uso y medir las visitas al Sitio: páginas vistas, secciones consultadas, interacciones como los clics en nuestro correo o el envío del formulario de “Sumate”, y datos generales como el país, el dispositivo o el navegador. Para eso Google Analytics instala las cookies <code>_ga</code> y <code>_ga_HE0NV5XT8F</code>, que duran hasta 2 años. Usamos esa información solo de forma agregada y no la usamos para identificarte. No usamos cookies publicitarias ni de seguimiento entre sitios.</p>
+
+      <div class="consent-controls" id="consent-controls">
+        <p id="consent-status">Preferencia actual: todavía no elegida.</p>
+        <div class="consent-banner-actions">
+          <button type="button" class="consent-btn consent-btn-primary" id="consent-accept">Aceptar analítica</button>
+          <button type="button" class="consent-btn consent-btn-secondary" id="consent-decline">Rechazar analítica</button>
+          <button type="button" class="consent-btn consent-btn-secondary" id="consent-reset">Restablecer elección</button>
+        </div>
+      </div>
+
+      <p><strong>De terceros.</strong> El Sitio carga tipografías desde Google Fonts, lo que puede implicar que ese proveedor reciba tu dirección IP. El globo lunar y el resto de la interfaz se sirven desde nuestro hosting.</p>
       <p>Al enviar el formulario de “Sumate”, el mensaje se transmite a través de FormSubmit para que llegue a <a href="mailto:info@pehuer.com">info@pehuer.com</a>. Eso ocurre solo cuando vos lo enviás.</p>
 
       <h2>3. Cómo gestionar las cookies</h2>
-      <p>Podés bloquear o eliminar cookies y datos de sitios desde la configuración de tu navegador:</p>
+      <p>Podés cambiar tu preferencia de analítica en esta página, o bloquear o eliminar cookies y datos de sitios desde la configuración de tu navegador:</p>
       <ul>
         <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer">Chrome</a></li>
         <li><a href="https://support.mozilla.org/es/kb/Borrar%20cookies" target="_blank" rel="noopener noreferrer">Firefox</a></li>
         <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">Safari</a></li>
         <li><a href="https://support.microsoft.com/es-es/microsoft-edge" target="_blank" rel="noopener noreferrer">Edge</a></li>
       </ul>
-      <p>Si bloqueás el almacenamiento local, el Sitio puede no recordar el idioma elegido.</p>
+      <p>Si bloqueás el almacenamiento local, el Sitio puede no recordar el idioma ni tu preferencia de cookies.</p>
       <p>También podés desactivar Google Analytics en todos los sitios web con el <a href="https://tools.google.com/dlpage/gaoptout?hl=es" target="_blank" rel="noopener noreferrer">complemento de inhabilitación de Google Analytics</a>. Si bloqueás o eliminás las cookies de analítica, el Sitio sigue funcionando con normalidad.</p>
 
       <h2>4. Cambios</h2>
@@ -122,5 +158,6 @@
       </div>
     </footer>
   </div>
+  <script src="../js/consent.js" defer></script>
 </body>
 </html>

@@ -35,7 +35,7 @@ export const STRINGS = {
       "Prototipo de laboratorio para diseñar y ensayar misiones lunares previas a la ejecución.",
     "home.step3.title": "Entorno de Red",
     "home.step3.body":
-      "Cada activo que usa PEHUER aporta y recibe correcciones cruzadas. La red mejora con cada misión: cuantos más activos, más precisa para todos.",
+      "Cada activo que usa PEHUER aporta y recibe correcciones cruzadas. La red mejora con cada misión: cuantos más activos, más precisa para todos, hasta el piso que imponen los errores comunes o correlacionados.",
     "sys.title": "Servicios PEHUER",
     "sys.lede": "Proveemos una lectura de posicionamiento estructurada:",
     "sys.pos.title": "Posición estimada",
@@ -43,7 +43,7 @@ export const STRINGS = {
       "Estimamos dónde está el activo, en el marco de referencia declarado, a partir de las observaciones disponibles.",
     "sys.unc.title": "Incertidumbre",
     "sys.unc.body":
-      "Brindamos el margen con el que la operación trabaja sobre esa estimación: una lectura de confianza para decidir.",
+      "Brindamos el margen con el que la operación trabaja sobre esa estimación. El nivel de protección es un bound probabilístico asociado a un riesgo de integridad / nivel de confianza objetivo: la cifra en metros no se presenta sin ese significado probabilístico.",
     "sys.ver.title": "Veredicto",
     "sys.ver.body":
       "RIESGO ACEPTABLE o RIESGO EXCEDIDO, sobre esta posición. El umbral es configurable por cada cliente.",
@@ -79,6 +79,9 @@ export const STRINGS = {
     "moon.refsFail": "No se pudieron cargar las referencias",
     "moon.preparing": "Preparando el globo…",
     "moon.canvas": "Globo 3D de la Luna",
+    "moon.basemap": "Mapa base: NASA / LRO (Lunar Reconnaissance Orbiter — LROC / LOLA)",
+    "moon.orbit.radius": "r ≈ {v} km (radio selenocéntrico)",
+    "moon.orbit.altitude": "h ≈ {v} km",
     "moon.count.one": "{n} coincidencia",
     "moon.count.many": "{n} coincidencias",
     "moon.count.all": "{n} marcas",
@@ -177,7 +180,7 @@ export const STRINGS = {
       "Lab prototype to design and rehearse lunar missions before execution.",
     "home.step3.title": "Network environment",
     "home.step3.body":
-      "Each asset that uses PEHUER contributes and receives cross-corrections. The network improves with each mission: the more assets, the more precise for everyone.",
+      "Each asset that uses PEHUER contributes and receives cross-corrections. The network improves with each mission: the more assets, the more precise for everyone, up to the floor set by common or correlated errors.",
     "sys.title": "PEHUER Services",
     "sys.lede": "We provide a structured positioning reading:",
     "sys.pos.title": "Estimated position",
@@ -185,7 +188,7 @@ export const STRINGS = {
       "We estimate where the asset is, in the declared reference frame, from the observations available.",
     "sys.unc.title": "Uncertainty",
     "sys.unc.body":
-      "We provide the margin the operation works with on that estimate: a confidence reading for the decision.",
+      "We provide the margin the operation works with on that estimate. A protection level is a probabilistic bound associated with a target integrity risk / confidence level: a meter figure is never presented without that probabilistic meaning.",
     "sys.ver.title": "Verdict",
     "sys.ver.body":
       "RISK ACCEPTABLE or RISK EXCEEDED, on this position. The threshold is configurable for each client.",
@@ -221,6 +224,9 @@ export const STRINGS = {
     "moon.refsFail": "References could not be loaded",
     "moon.preparing": "Preparing the globe…",
     "moon.canvas": "3D globe of the Moon",
+    "moon.basemap": "Base map: NASA / LRO (Lunar Reconnaissance Orbiter — LROC / LOLA)",
+    "moon.orbit.radius": "r ≈ {v} km (selenocentric radius)",
+    "moon.orbit.altitude": "h ≈ {v} km",
     "moon.count.one": "{n} match",
     "moon.count.many": "{n} matches",
     "moon.count.all": "{n} markers",

@@ -1,8 +1,8 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { locale, t } from "./i18n.js";
+import { getLang, locale, t } from "./i18n.js";
 import { latLonToVec3 as latLonToXYZ } from "./moon-frame.js";
-import { refText } from "./ref-text.js";
+import { refFuenteUrl, refText } from "./ref-text.js";
 
 const RADIUS = 1.85;
 const CAM_DIST = 4.15;
@@ -15,8 +15,13 @@ function latLonToVec3(lat, lon, r = RADIUS) {
 }
 
 function visualRadii(ref) {
-  const periKm = ref.perilune_km ?? ref.altitud_km ?? 100;
-  const apoKm = ref.apolune_km ?? periKm;
+  let periKm = ref.perilune_km ?? ref.altitud_km ?? 100;
+  let apoKm = ref.apolune_km ?? periKm;
+  // NRHO-style figures are selenocentric radii; convert to altitude for the visual scale.
+  if (ref.radio_selenocentrico) {
+    periKm = Math.max(0, periKm - R_MOON_KM);
+    apoKm = Math.max(0, apoKm - R_MOON_KM);
+  }
   const periR = RADIUS + Math.min(periKm, 4500) / R_MOON_KM * 0.52;
   let apoR;
   if (apoKm >= 40000) apoR = RADIUS * 2.18;
@@ -185,9 +190,13 @@ export function createMoonGlobe(canvas, opts = {}) {
     const inc = ref.inclinacion != null ? "i = " + Number(ref.inclinacion).toLocaleString(loc) + "°" : "";
     let alt = "";
     if (ref.perilune_km != null && ref.apolune_km != null) {
-      alt = ref.perilune_km.toLocaleString(loc) + " × " + ref.apolune_km.toLocaleString(loc) + " km";
+      const span =
+        ref.perilune_km.toLocaleString(loc) + " × " + ref.apolune_km.toLocaleString(loc);
+      alt = ref.radio_selenocentrico
+        ? t("moon.orbit.radius", { v: span })
+        : span + " km";
     } else if (ref.altitud_km != null) {
-      alt = "h ≈ " + ref.altitud_km + " km";
+      alt = t("moon.orbit.altitude", { v: ref.altitud_km });
     }
     return [inc, alt, ref.periodo].filter(Boolean).join(" · ");
   }
@@ -199,13 +208,74 @@ export function createMoonGlobe(canvas, opts = {}) {
     if (hideIfEmpty) el.hidden = !text;
   }
 
+  function setFuente(ref) {
+    const el = tip && tip.querySelector(".moon-tip-fuente");
+    if (!el) return;
+    const label = refText(ref, "fuente");
+    const url = refFuenteUrl(ref);
+    el.replaceChildren();
+    if (!label) {
+      el.hidden = true;
+      return;
+    }
+    el.hidden = false;
+    // Rebuild "fuente: …" / "source: …" with an optional open-source link.
+    const prefixLabel = getLang() === "en" ? "source: " : "fuente: ";
+    el.appendChild(document.createTextNode(prefixLabel));
+    if (url) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = label;
+      el.appendChild(a);
+    } else {
+      el.appendChild(document.createTextNode(label));
+    }
+  }
+
+  let tipPinned = false;
+  let tipHideTimer = 0;
+
+  function placeTip(clientX, clientY) {
+    if (!tip) return;
+    const stage = canvas.parentElement.getBoundingClientRect();
+    let left = clientX - stage.left + 12;
+    let top = clientY - stage.top + 14;
+    tip.hidden = false;
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+    if (left + tw > stage.width - 8) left = stage.width - tw - 8;
+    if (top + th > stage.height - 8) top = stage.height - th - 8;
+    if (left < 8) left = 8;
+    if (top < 8) top = 8;
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  }
+
   function hideTip() {
-    if (tip) tip.hidden = true;
+    if (tipPinned) return;
+    if (tip) {
+      tip.hidden = true;
+      tip.classList.remove("is-pinned");
+    }
     renderer.domElement.style.cursor = "grab";
   }
 
-  function showTip(ref, clientX, clientY) {
+  function unpinTip() {
+    tipPinned = false;
+    if (tip) tip.classList.remove("is-pinned");
+    hideTip();
+  }
+
+  function showTip(ref, clientX, clientY, pinned) {
     if (!tip || !ref) return;
+    if (pinned) {
+      tipPinned = true;
+      tip.classList.add("is-pinned");
+    } else if (tipPinned) {
+      return;
+    }
     const kicker =
       ref.kind === "mision"
         ? ref.tripulada
@@ -217,10 +287,11 @@ export function createMoonGlobe(canvas, opts = {}) {
             ? t("moon.kind.dato.lc")
             : t("moon.kind.lugar.lc");
     setText(".moon-tip-kicker", kicker, true);
+    const displayName = refText(ref, "name") || ref.name;
     const title =
       (ref.kind === "mision" || ref.kind === "dato") && ref.anio
-        ? ref.name + " · " + ref.anio
-        : ref.name;
+        ? displayName + " · " + ref.anio
+        : displayName;
     tip.querySelector(".moon-tip-name").textContent = title;
     tip.querySelector(".moon-tip-tipo").textContent = t("moon.tip.type", { v: refText(ref, "tipo") });
     const coordEl = tip.querySelector(".moon-tip-coord");
@@ -229,7 +300,8 @@ export function createMoonGlobe(canvas, opts = {}) {
     } else {
       coordEl.textContent = fmtCoord(ref);
     }
-    const agencia = ref.agencia ? t("moon.tip.agency", { v: ref.agencia }) : "";
+    const agencyLabel = refText(ref, "agencia") || ref.agencia;
+    const agencia = agencyLabel ? t("moon.tip.agency", { v: agencyLabel }) : "";
     setText(".moon-tip-agencia", agencia, true);
     let misiones = "";
     if (ref.kind === "orbita") {
@@ -241,21 +313,9 @@ export function createMoonGlobe(canvas, opts = {}) {
     const origenEl = tip.querySelector(".moon-tip-origen");
     origenEl.textContent = refText(ref, "origen") ? t("moon.tip.origin", { v: refText(ref, "origen") }) : "";
     origenEl.hidden = !refText(ref, "origen");
-    setText(".moon-tip-fuente", refText(ref, "fuente") ? t("moon.tip.source", { v: refText(ref, "fuente") }) : "", true);
+    setFuente(ref);
     setText(".moon-tip-detalle", refText(ref, "detalle") || "", true);
-    const stage = canvas.parentElement.getBoundingClientRect();
-    let left = clientX - stage.left + 12;
-    let top = clientY - stage.top + 14;
-    tip.hidden = false;
-    const tw = tip.offsetWidth;
-    const th = tip.offsetHeight;
-    if (left + tw > stage.width - 8) left = stage.width - tw - 8;
-    if (top + th > stage.height - 8) top = stage.height - th - 8;
-    if (left < 8) left = 8;
-    if (top < 8) top = 8;
-    tip.style.transform = "none";
-    tip.style.left = left + "px";
-    tip.style.top = top + "px";
+    placeTip(clientX, clientY);
     renderer.domElement.style.cursor = "pointer";
   }
 
@@ -549,16 +609,32 @@ export function createMoonGlobe(canvas, opts = {}) {
 
   if (interactive) {
     renderer.domElement.addEventListener("pointermove", (e) => {
+      if (tipPinned) return;
       const ref = hitRef(e);
-      if (ref) showTip(ref, e.clientX, e.clientY);
+      if (ref) showTip(ref, e.clientX, e.clientY, false);
       else hideTip();
     });
-    renderer.domElement.addEventListener("pointerleave", hideTip);
+    renderer.domElement.addEventListener("pointerleave", () => {
+      clearTimeout(tipHideTimer);
+      tipHideTimer = setTimeout(() => {
+        if (tip && tip.matches(":hover")) return;
+        hideTip();
+      }, 180);
+    });
+    if (tip) {
+      tip.addEventListener("pointerenter", () => clearTimeout(tipHideTimer));
+      tip.addEventListener("pointerleave", () => {
+        if (!tipPinned) hideTip();
+      });
+    }
     renderer.domElement.addEventListener("pointerdown", (e) => {
       const ref = hitRef(e);
       if (ref) {
+        showTip(ref, e.clientX, e.clientY, true);
         flyTo(ref);
         canvas.dispatchEvent(new CustomEvent("pehuer-pick", { detail: ref, bubbles: true }));
+      } else {
+        unpinTip();
       }
     });
   }
@@ -575,11 +651,22 @@ export function createMoonGlobe(canvas, opts = {}) {
     })
     .catch(() => {});
 
+  function pinTip(ref) {
+    if (!ref || !tip || !canvas.parentElement) return;
+    const stage = canvas.parentElement.getBoundingClientRect();
+    // Anchor the pinned tip in the upper-right of the stage so source links stay reachable.
+    const x = stage.left + Math.min(stage.width - 24, stage.width * 0.62);
+    const y = stage.top + 24;
+    showTip(ref, x, y, true);
+  }
+
   return {
     ready: assetsReady,
     setRefs,
     highlight,
     flyTo,
+    pinTip,
+    unpinTip,
     wideShot,
     setPaused,
     resize: sizeToStage,

@@ -1088,6 +1088,29 @@ h2 {
   opacity: 1;
 }
 
+.moon-basemap {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+  margin: 0;
+  max-width: min(92%, 420px);
+  padding: 6px 10px;
+  border: 1px solid var(--stroke);
+  background: rgba(7, 8, 11, 0.72);
+  color: var(--cream-mute);
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+.moon-tip-fuente a {
+  color: var(--pink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .moon-loader {
   position: absolute;
   inset: 0;
@@ -1189,6 +1212,11 @@ h2 {
   color: var(--cream);
   pointer-events: none;
   transform: translate(12px, 14px);
+}
+
+.moon-tip.is-pinned {
+  pointer-events: auto;
+  transform: none;
 }
 
 .moon-tip[hidden] { display: none; }
@@ -1678,9 +1706,11 @@ body.form-open {
   font-weight: 600;
 }
 
-/* ——— Institutional SEO pages ——— */
+/* ——— Institutional SEO / legal pages ——— */
 html:has(.seo-shell),
-body:has(.seo-shell) {
+body:has(.seo-shell),
+html:has(.legal-shell),
+body:has(.legal-shell) {
   height: auto;
   min-height: 100%;
   overflow: auto;
@@ -2066,3 +2096,77 @@ body:has(.seo-shell) {
     padding: 0 8px;
   }
 }
+
+/* ——— Cookie consent banner ——— */
+.consent-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 80;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  border: 1px solid var(--pink-line);
+  background: rgba(7, 8, 11, 0.94);
+  color: var(--cream-dim);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.consent-banner-copy {
+  flex: 1 1 240px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.consent-banner-copy a {
+  color: var(--pink);
+}
+
+.consent-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.consent-btn {
+  appearance: none;
+  border: 1px solid var(--stroke);
+  background: transparent;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.consent-btn-primary {
+  border-color: var(--pink-line);
+  background: var(--pink-dim);
+  color: var(--cream);
+}
+
+.consent-btn-primary:hover,
+.consent-btn-secondary:hover {
+  border-color: var(--pink);
+}
+
+.consent-controls {
+  margin: 24px 0;
+  padding: 16px;
+  border: 1px solid var(--stroke);
+  background: rgba(18, 21, 28, 0.55);
+}
+
+.consent-controls p {
+  margin: 0 0 12px;
+}
+

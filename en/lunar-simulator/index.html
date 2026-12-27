@@ -3,13 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co; worker-src 'self' blob:" />
-  <!-- Google tag (gtag.js) -->
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE0NV5XT8F"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
     gtag('js', new Date());
-
     gtag('config', 'G-HE0NV5XT8F');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -152,12 +158,12 @@
       <p>The simulation presents the same structured reading that PEHUER provides:</p>
       <ul>
         <li><strong>Asset position</strong>, in the mission reference frame.</li>
-        <li><strong>PEHUER protection level</strong>, the margin the operation works with.</li>
+        <li><strong>PEHUER protection level</strong>, a probabilistic bound associated with a target integrity risk / confidence level: a meter figure is never presented without that probabilistic meaning.</li>
         <li><strong>Risk verdict on the position</strong>: RISK ACCEPTABLE or RISK EXCEEDED, against the threshold configurable for each client.</li>
       </ul>
 
       <h2>Rovers and networked assets</h2>
-      <p>A lunar rover needs to decide where to move with a reliable position. In the network environment, each asset contributes and receives cross-corrections: the network improves with each mission, and the more assets, the more precise it is for everyone.</p>
+      <p>A lunar rover needs to decide where to move with a reliable position. In the network environment, each asset contributes and receives cross-corrections: the network improves with each mission, and the more assets, the more precise it is for everyone, up to the floor set by common or correlated errors.</p>
 
       <h2>SDK, APIs and network environment</h2>
       <p>The simulator joins the SDK and APIs and the network environment. Teams that want to design, validate or train missions with us can write to us.</p>
@@ -190,5 +196,6 @@
     </footer>
   </div>
   <script type="module" src="../../js/analytics.js"></script>
+  <script src="../../js/consent.js" defer></script>
 </body>
 </html>

@@ -3,13 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co; worker-src 'self' blob:" />
-  <!-- Google tag (gtag.js) -->
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE0NV5XT8F"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
     gtag('js', new Date());
-
     gtag('config', 'G-HE0NV5XT8F');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -191,7 +197,7 @@
       <p>La distancia fue nuestro límite en el pasado y nuestro ruido en el presente. En el futuro puede volver a ser lo que fue al principio: un llamado.</p>
       <p>El mismo Pascal confesó que el silencio eterno de los espacios infinitos lo aterraba. Nosotros escuchamos en ese silencio una invitación. Explorar es lo que hace el ser humano cuando nadie lo obliga a hacer nada. Es la forma más antigua de libertad y la más difícil de automatizar. El día en que el trabajo deje de ser una obligación, explorar será la mejor respuesta al modo avión: ninguna máquina va a querer, por nosotros, saber qué hay más allá. Porque el deseo de saber no se delega.</p>
       <p>Y toda exploración seria empieza por el mismo idioma. Mucho antes de que una red social tradujera nuestras publicaciones, el universo ya hablaba una lengua que se entiende igual en Punta Alta, en Osaka y en el polo sur de la Luna: la matemática. Las órbitas obedecen ecuaciones. La luz viaja a una velocidad que se puede medir. Una posición no es un punto: es una estimación con su margen de error. Hace más de dos mil años, Eratóstenes calculó el tamaño de la Tierra sin salir de Egipto, con una sombra y geometría. Que un universo inmenso pueda entenderse con ecuaciones escritas por una especie que habita un planeta pequeño es, quizás, el hecho más asombroso de todos. La matemática es la única forma de explorar lo que todavía no podemos tocar.</p>
-      <p>Venimos de las finanzas cuantitativas, y eso no es un desvío: es nuestra ventaja. Un mercado y el espacio se parecen más de lo que parece. En los dos, nadie conoce el futuro con certeza; se lo modela. Un precio es una probabilidad. Un riesgo es una distribución. Una decisión es una apuesta medida contra la incertidumbre. Las mismas herramientas que sirven para valuar lo que todavía no pasó (procesos estocásticos, estimación bayesiana, simulación) sirven para saber dónde está algo que nadie puede ver directamente. Donde otros ven ruido, nosotros vemos varianza. Y la varianza se puede medir. Aceptar la incertidumbre no es resignarse: es la forma más honesta de conocer. Sócrates lo dijo antes que cualquier modelo: el principio de la sabiduría es saber cuánto no sabemos.</p>
+      <p>Venimos de las finanzas cuantitativas, y eso no es un desvío: es nuestra ventaja. Un mercado y el espacio se parecen más de lo que parece. En los dos, nadie conoce el futuro con certeza; se lo modela. Un precio es una probabilidad. Un riesgo es una distribución. Una decisión es una apuesta medida contra la incertidumbre. Las mismas herramientas que sirven para valuar lo que todavía no pasó (procesos estocásticos, estimación bayesiana, simulación) sirven para saber dónde está algo que nadie puede ver directamente. Donde otros ven ruido, nosotros vemos varianza. Y la varianza se puede medir. Aceptar la incertidumbre no es resignarse: es la forma más honesta de conocer. En la tradición socrática, la sabiduría empieza por reconocer cuánto no sabemos.</p>
       <p>Eso también responde a la pregunta del futuro. La inteligencia artificial no es magia: es álgebra lineal, probabilidad y optimización. Quien entiende las ecuaciones no es pasajero de la próxima ola; la conduce. Ese es el antídoto contra el modo avión: no dejar de pensar porque las máquinas piensan, sino pensar más hondo porque ahora podemos.</p>
       <p>PEHUER tiene una sola premisa: explorar, explorar y explorar. Expandirnos a través del conocimiento y aportar al desarrollo científico y humano de nuestra especie. Explorar el cosmos y explorarnos a nosotros mismos es, en el fondo, el mismo viaje: en Delfos se leía «conócete a ti mismo», y cada frontera que cruzamos afuera nos devuelve una pregunta adentro.</p>
       <p>Mirar lejos también enseña a cuidar lo cercano. La misma matemática que permite ubicarse en otro mundo ayuda a leer, desde la órbita, una sequía o una inundación en el nuestro. No exploramos para reemplazar la Tierra. Exploramos, entre otras cosas, para entender lo excepcional que es: hasta hoy, el único lugar donde sabemos que surgió la vida, y el único donde esa vida llegó a hacerse preguntas. Quizás haya otros. Por eso también exploramos. Si lo que no se conoce no se cuida, conocer es la primera forma de cuidar.</p>
@@ -217,5 +223,6 @@
     </footer>
   </div>
   <script type="module" src="../js/analytics.js"></script>
+  <script src="../js/consent.js" defer></script>
 </body>
 </html>
