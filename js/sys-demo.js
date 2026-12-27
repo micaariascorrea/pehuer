@@ -1,15 +1,16 @@
 import { t as tr, locale } from "./i18n.js";
+import {
+  THRESHOLD_M,
+  GOOD,
+  BAD,
+  phaseU,
+  poseAt,
+  toLatLon,
+} from "./sys-demo-math.js";
 
-const SH_LAT = -89.67;
-const SH_LON = 129.78;
-const R_MOON_KM = 1737.4;
 const PX_PER_M = 2.8;
 const OX = 600;
 const OY = 400;
-const PERIOD = 18;
-const THRESHOLD_M = 22;
-const GOOD = { e: 48, n: 28 };
-const BAD = { e: 62, n: -18 };
 
 function fmtUtc(d) {
   const y = d.getUTCFullYear();
@@ -21,13 +22,6 @@ function fmtUtc(d) {
 
 function svgFromMeters(e, n) {
   return { x: OX + e * PX_PER_M, y: OY - n * PX_PER_M };
-}
-
-function toLatLon(e, n) {
-  const dlat = (n / 1000 / R_MOON_KM) * (180 / Math.PI);
-  const cosLat = Math.cos((SH_LAT * Math.PI) / 180);
-  const dlon = cosLat !== 0 ? (e / 1000 / (R_MOON_KM * cosLat)) * (180 / Math.PI) : 0;
-  return { lat: SH_LAT + dlat, lon: SH_LON + dlon };
 }
 
 function fmtLat(lat) {
@@ -54,22 +48,6 @@ function fmtAbsM(v, loc) {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   })} m`;
-}
-
-function clamp01(v) {
-  return Math.max(0, Math.min(1, v));
-}
-
-function phaseU(t) {
-  const x = (((t % PERIOD) + PERIOD) % PERIOD) / PERIOD;
-  return x < 0.5 ? x * 2 : 2 - x * 2;
-}
-
-function pathAt(u) {
-  return {
-    e: GOOD.e + (BAD.e - GOOD.e) * u,
-    n: GOOD.n + (BAD.n - GOOD.n) * u,
-  };
 }
 
 export function createSysDemo(root) {
@@ -113,16 +91,7 @@ export function createSysDemo(root) {
   });
 
   function pose(t) {
-    const u = clamp01(phaseU(t));
-    const { e, n } = pathAt(u);
-    const aforo = 13 + 15 * u;
-    const leave = clamp01((aforo - 16) / 8);
-    const sep = aforo * (0.22 + 1.12 * leave);
-    const estE = e;
-    const estN = n + sep;
-    const inside = sep <= aforo;
-    const ok = inside && aforo <= THRESHOLD_M;
-    const head = THRESHOLD_M - aforo;
+    const { e, n, estE, estN, aforo, ok, head } = poseAt(phaseU(t));
     const p = svgFromMeters(e, n);
     const estP = svgFromMeters(estE, estN);
     if (roverG) {
@@ -153,10 +122,10 @@ export function createSysDemo(root) {
     if (reduced || nowMs - lastTelMs >= 400) {
       lastTelMs = nowMs;
       const loc = locale();
-      const { lat, lon } = toLatLon(e, n);
+      const { lat, lon } = toLatLon(estE, estN);
       const verdict = tr(ok ? "sys.demo.v.ok" : "sys.demo.v.bad");
       if (posEl) posEl.textContent = `${fmtLat(lat)}   ${fmtLon(lon)}`;
-      if (localEl) localEl.textContent = `E ${fmtM(e, loc)}    N ${fmtM(n, loc)}`;
+      if (localEl) localEl.textContent = `E ${fmtM(estE, loc)}    N ${fmtM(estN, loc)}`;
       if (pehEl) {
         pehEl.textContent = fmtAbsM(aforo, loc);
         pehEl.classList.toggle("is-ok", ok);

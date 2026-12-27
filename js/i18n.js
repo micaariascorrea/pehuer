@@ -32,7 +32,7 @@ export const STRINGS = {
       "Software para integrar en diferentes tipos de misiones. Mejora precisión y tiempo, combinando señales, mapa disponible y datos de riesgo PEHUER.",
     "home.step2.title": "Simulador",
     "home.step2.body":
-      "Entorno para diseñar, validar y entrenar misiones lunares previas a la ejecución.",
+      "Prototipo de laboratorio para diseñar y ensayar misiones lunares previas a la ejecución.",
     "home.step3.title": "Entorno de Red",
     "home.step3.body":
       "Cada activo que usa PEHUER aporta y recibe correcciones cruzadas. La red mejora con cada misión: cuantos más activos, más precisa para todos.",
@@ -56,9 +56,9 @@ export const STRINGS = {
     "sys.integ.out.1": "Posición del activo",
     "sys.integ.out.2": "Nivel de protección",
     "sys.integ.out.3": "Veredicto de riesgo sobre la posición",
-    "sys.demo.alt": "Demo del sistema PEHUER en el polo sur lunar, con activos y referencias mapeadas.",
+    "sys.demo.alt": "Simulación ilustrativa de laboratorio del sistema PEHUER en el polo sur lunar, con activos y referencias mapeadas.",
     "sys.demo.place": "Polo sur · Shackleton",
-    "sys.demo.sim": "Simulación",
+    "sys.demo.sim": "Simulación de laboratorio · prototipo",
     "sys.demo.v.ok": "RIESGO ACEPTABLE",
     "sys.demo.v.bad": "RIESGO EXCEDIDO",
     "sys.demo.pehuer": "Nivel de protección PEHUER",
@@ -173,7 +173,7 @@ export const STRINGS = {
       "Software to integrate into different types of missions. It improves precision and time, combining signals, the available map and PEHUER risk data.",
     "home.step2.title": "Simulator",
     "home.step2.body":
-      "Environment to design, validate and train lunar missions before execution.",
+      "Lab prototype to design and rehearse lunar missions before execution.",
     "home.step3.title": "Network environment",
     "home.step3.body":
       "Each asset that uses PEHUER contributes and receives cross-corrections. The network improves with each mission: the more assets, the more precise for everyone.",
@@ -197,9 +197,9 @@ export const STRINGS = {
     "sys.integ.out.1": "Asset position",
     "sys.integ.out.2": "Protection level",
     "sys.integ.out.3": "Risk verdict on the position",
-    "sys.demo.alt": "PEHUER system demo at the lunar south pole, with assets and mapped references.",
+    "sys.demo.alt": "Illustrative lab simulation of the PEHUER system at the lunar south pole, with assets and mapped references.",
     "sys.demo.place": "South pole · Shackleton",
-    "sys.demo.sim": "Simulation",
+    "sys.demo.sim": "Lab simulation · prototype",
     "sys.demo.v.ok": "RISK ACCEPTABLE",
     "sys.demo.v.bad": "RISK EXCEEDED",
     "sys.demo.pehuer": "PEHUER protection level",

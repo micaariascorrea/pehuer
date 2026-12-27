@@ -1,19 +1,17 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { locale, t } from "./i18n.js";
+import { latLonToVec3 as latLonToXYZ } from "./moon-frame.js";
 import { refText } from "./ref-text.js";
 
 const RADIUS = 1.85;
 const CAM_DIST = 4.15;
 const R_MOON_KM = 1737.4;
 
+/** Body-frame point; lon 0° on +X to match SphereGeometry / lunar equirectangular maps. */
 function latLonToVec3(lat, lon, r = RADIUS) {
-  const phi = THREE.MathUtils.degToRad(90 - lat);
-  const theta = THREE.MathUtils.degToRad(lon);
-  const x = r * Math.sin(phi) * Math.sin(theta);
-  const y = r * Math.cos(phi);
-  const z = r * Math.sin(phi) * Math.cos(theta);
-  return new THREE.Vector3(x, y, z);
+  const p = latLonToXYZ(lat, lon, r);
+  return new THREE.Vector3(p.x, p.y, p.z);
 }
 
 function visualRadii(ref) {
@@ -30,6 +28,7 @@ function visualRadii(ref) {
   };
 }
 
+/** Orbital trajectory in the same body frame as latLonToVec3 (RAAN from +X / lon 0°). */
 function orbitPosition(ref, nu) {
   const { periR, apoR } = visualRadii(ref);
   const a = (periR + apoR) / 2;
