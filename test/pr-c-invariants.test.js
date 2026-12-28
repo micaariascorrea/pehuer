@@ -147,11 +147,11 @@ test("network precision copy mentions correlated / common-mode error floor", () 
   assert.match(i18n, /common or correlated errors/);
 });
 
-test("Socrates attribution is framed as tradition, not a verbatim quote mark-up", () => {
+test("Socrates attribution uses philosopher framing, not a verbatim quote mark-up", () => {
   const es = read(join(ROOT, "manifiesto/index.html"));
   const en = read(join(ROOT, "en/manifesto/index.html"));
-  assert.match(es, /tradición socrática/i);
-  assert.match(en, /Socratic tradition/i);
+  assert.match(es, /Para el filósofo Sócrates, la sabiduría empezaba por reconocer aquello que uno no sabe\./);
+  assert.match(en, /For the philosopher Socrates, wisdom began with recognizing what one does not know\./);
   assert.doesNotMatch(es, /Sócrates lo dijo/);
   assert.doesNotMatch(en, /Socrates said it before any model did/);
 });
